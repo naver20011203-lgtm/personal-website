@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>JIEUN LEE PORTFOLIO</title>
+  <!-- Google Fonts for modern typography & Pretendard -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================================== -->
+  <!-- 1. 첫 번째 화면: 버전 선택 스플래시 화면 -->
+  <!-- ============================================== -->
+  <section id="splash-screen" class="splash-screen">
+    <div class="splash-container">
+      <!-- 1번 이미지 (메인 비주얼) -->
+      <img src="assets/intro_bg.png" alt="JIEUN LEE PORTFOLIO - 버전 고르기" class="splash-bg-img" id="splash-img">
+
+      <!-- 3번 버튼: PC 보기 오버레이 버튼 -->
+      <button type="button" class="splash-btn pc-btn" id="btn-select-pc" aria-label="PC 보기">
+        <img src="assets/btn_pc.png" alt="PC 보기">
+      </button>
+
+      <!-- 2번 버튼: MOBILE 보기 오버레이 버튼 -->
+      <button type="button" class="splash-btn mobile-btn" id="btn-select-mobile" aria-label="MOBILE 보기">
+        <img src="assets/btn_mobile.png" alt="MOBILE 보기">
+      </button>
+    </div>
+  </section>
+
+
+  <!-- ============================================== -->
+  <!-- 2. 메인 전개 영역 -->
+  <!-- ============================================== -->
+  <main id="app-view" class="app-view hidden">
+
+    <!-- 상단 컨트롤 바 -->
+    <header class="viewport-controller" id="viewport-controller">
+      <button type="button" class="ctrl-btn" id="ctrl-back-splash" title="시작 화면으로 돌아가기">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        <span>버전 선택</span>
+      </button>
+
+      <div class="mode-toggle" role="group" aria-label="보기 버전 전환">
+        <button type="button" class="mode-btn" data-mode="mobile">MOBILE</button>
+        <button type="button" class="mode-btn" data-mode="pc">PC</button>
+      </div>
+    </header>
+
+    <!-- 스테이지: 선택한 버전의 화면 바깥 영역은 블랙 -->
+    <div class="stage" id="stage">
+      <div class="canvas-box" id="canvas-box">
+        <div class="canvas" id="canvas">
+
+          <!-- ========================================== -->
+          <!-- 모바일 보기 버전 -->
+          <!-- ========================================== -->
+          <div class="screen mobile-screen" id="mobile-screen">
+            <div class="mobile-site-scroll" id="mobile-site-scroll">
+
+              <!-- 모바일 1번 화면: 배경 이미지 + 4개 바 (바 아래 더보기 버튼) -->
+              <section class="m-page active" id="m-page-1">
+                <div class="m-page-inner">
+                  <img src="assets/m1_background.png" alt="JIEUN LEE - Brand &amp; Visual Designer" class="m-page-bg">
+
+                  <!-- 1. PROFILE -->
+                  <div class="m-bar bar-profile">
+                    <span class="m-bar-panel" aria-hidden="true"><img src="assets/bar_profile.png" alt="PROFILE"></span>
+                    <button type="button" class="m-more" data-target="profile" aria-label="PROFILE 더보기"><img src="assets/btn_more.png" alt="더보기"></button>
+                  </div>
+                  <!-- 2. ARCHIVE -->
+                  <div class="m-bar bar-archive">
+                    <span class="m-bar-panel" aria-hidden="true"><img src="assets/bar_archive.png" alt="ARCHIVE"></span>
+                    <button type="button" class="m-more" data-target="archive" aria-label="ARCHIVE 더보기"><img src="assets/btn_more.png" alt="더보기"></button>
+                  </div>
+                  <!-- 3. PERSONAL STATEMENT -->
+                  <div class="m-bar bar-statement">
+                    <span class="m-bar-panel" aria-hidden="true"><img src="assets/bar_statement.png" alt="PERSONAL STATEMENT"></span>
+                    <button type="button" class="m-more" data-target="statement" aria-label="PERSONAL STATEMENT 더보기"><img src="assets/btn_more.png" alt="더보기"></button>
+                  </div>
+                  <!-- 4. WORKS -->
+                  <div class="m-bar bar-works">
+                    <span class="m-bar-panel" aria-hidden="true"><img src="assets/bar_works.png" alt="WORKS"></span>
+                    <button type="button" class="m-more" data-target="works" aria-label="WORKS 더보기"><img src="assets/btn_more.png" alt="더보기"></button>
+                  </div>
+                </div>
+              </section>
+
+              <!-- PROFILE 1/3 -->
+              <section class="m-page" id="profile-1">
+                <div class="m-page-inner">
+                  <img src="assets/profile_1.png" alt="PROFILE 1/3 - Skills & Qualifications, Achievements & Awards" class="m-page-bg">
+                  <button type="button" class="m-top-btn btn-home" data-action="home" aria-label="홈"><img src="assets/btn_home.png" alt=""></button>
+                  <button type="button" class="m-top-btn btn-back" data-action="back" aria-label="뒤로가기"><img src="assets/btn_back.png" alt=""></button>
+                  <button type="button" class="m-nav-btn pos-right" data-go="profile-2" aria-label="다음"><img src="assets/btn_next.png" alt=""></button>
+                </div>
+              </section>
+
+              <!-- PROFILE 2/3 -->
+              <section class="m-page" id="profile-2">
+                <div class="m-page-inner">
+                  <img src="assets/profile_2.png" alt="PROFILE 2/3 - Experience" class="m-page-bg">
+                  <button type="button" class="m-top-btn btn-home" data-action="home" aria-label="홈"><img src="assets/btn_home.png" alt=""></button>
+                  <button type="button" class="m-top-btn btn-back" data-action="back" aria-label="뒤로가기"><img src="assets/btn_back.png" alt=""></button>
+                  <button type="button" class="m-nav-btn pos-left" data-go="profile-1" aria-label="이전"><img src="assets/btn_prev.png" alt=""></button>
+                  <button type="button" class="m-nav-btn pos-right" data-go="profile-3" aria-label="다음"><img src="assets/btn_next.png" alt=""></button>
+                </div>
+              </section>
+
+              <!-- PROFILE 3/3 -->
+              <section class="m-page" id="profile-3">
+                <div class="m-page-inner">
+                  <img src="assets/profile_3.png" alt="PROFILE 3/3 - Projects" class="m-page-bg">
+                  <button type="button" class="m-top-btn btn-home" data-action="home" aria-label="홈"><img src="assets/btn_home.png" alt=""></button>
+                  <button type="button" class="m-top-btn btn-back" data-action="back" aria-label="뒤로가기"><img src="assets/btn_back.png" alt=""></button>
+                  <button type="button" class="m-nav-btn pos-right" data-go="profile-2" aria-label="이전"><img src="assets/btn_prev.png" alt=""></button>
+                </div>
+              </section>
+
+              <!-- ARCHIVE -->
+              <section class="m-page" id="archive">
+                <div class="m-page-inner">
+                  <img src="assets/archive_bg.png" alt="ARCHIVE" class="m-page-bg">
+                  <button type="button" class="m-top-btn btn-home" data-action="home" aria-label="홈"><img src="assets/btn_home.png" alt=""></button>
+                  <button type="button" class="m-top-btn btn-back" data-action="back" aria-label="뒤로가기"><img src="assets/btn_back.png" alt=""></button>
+                  
+                  <!-- 10개 버튼 (2열 5행) -->
+                  <button type="button" class="m-archive-btn col-left a-row-1" data-target="archive-1" aria-label="Archive 1"><img src="assets/archive_btn_item_1.png" alt="Archive 1"></button>
+                  <button type="button" class="m-archive-btn col-right a-row-1" data-target="archive-2" aria-label="Archive 2"><img src="assets/archive_btn_item_2.png" alt="Archive 2"></button>
+                  <button type="button" class="m-archive-btn col-left a-row-2" data-target="archive-3" aria-label="Archive 3"><img src="assets/archive_btn_item_3.png" alt="Archive 3"></button>
+                  <button type="button" class="m-archive-btn col-right a-row-2" data-target="archive-4" aria-label="Archive 4"><img src="assets/archive_btn_item_4.png" alt="Archive 4"></button>
+                  <button type="button" class="m-archive-btn col-left a-row-3" data-target="archive-5" aria-label="Archive 5"><img src="assets/archive_btn_item_5.png" alt="Archive 5"></button>
+                  <button type="button" class="m-archive-btn col-right a-row-3" data-target="archive-6" aria-label="Archive 6"><img src="assets/archive_btn_item_6.png" alt="Archive 6"></button>
+                  <button type="button" class="m-archive-btn col-left a-row-4" data-target="archive-7" aria-label="Archive 7"><img src="assets/archive_btn_item_7.png" alt="Archive 7"></button>
+                  <button type="button" class="m-archive-btn col-right a-row-4" data-target="archive-8" aria-label="Archive 8"><img src="assets/archive_btn_item_8.png" alt="Archive 8"></button>
+                  <button type="button" class="m-archive-btn col-left a-row-5" data-target="archive-9" aria-label="Archive 9"><img src="assets/archive_btn_item_9.png" alt="Archive 9"></button>
+                  <button type="button" class="m-archive-btn col-right a-row-5" data-target="archive-10" aria-label="Archive 10"><img src="assets/archive_btn_item_10.png" alt="Archive 10"></button>
+                </div>
+              </section>
+
+              <!-- ARCHIVE DETAIL PAGES (1~10) -->
+              <section class="m-page" id="archive-1">
+                <div class="m-page-inner">
+                  <img src="assets/archive_1.png" alt="Archive 1" class="m-page-bg">
+                  <button type="button" class="m-top-btn btn-home" data-action="home" aria-label="홈"><img src="assets/btn_home.png" alt=""></button>
+                  <button type="button" class="m-top-btn btn-back" data-action="back" data-back="archive" aria-label="뒤로가기"><img src="assets/btn_back.png" alt=""></button>
+                  <!-- 모바일 aT 농식품 청년 스토리텔링 디자인단 아카이브 사진 더미 인터랙션 영역 -->
+                  <div class="archive-photo-scatter-area m-archive-scatter" id="m-archive-at-scatter" aria-label="aT 농식품 청년 스토리텔링 디자인단 사진 더미"></div>
+                </div>
+              </section>
+
+              <section class="m-page" id="archive-2">
+                <div class="m-page-inner">
+                  <img src="assets/archive_2.png" alt="Archive 2" class="m-page-bg">
+                  <button type="button" class="m-top-btn btn-home" data-action="home" aria-label="홈"><img src="assets/btn_home.png" alt=""></button>
+                  <button type="button" class="m-top-btn btn-back" data-action="back" data-back="archive" aria-label="뒤로가기"><img src="assets/btn_back.png" alt=""></button>
+                  <!-- 모바일 오픈스카이 멘토링 아카이브 사진 더미 인터랙션 영역 -->
+                  <div class="archive-photo-scatter-area m-archive-scatter" id="m-archive-opensky-scatter" aria-label="오픈스카이 멘토링 사진 더미"></div>
+                </div>
+              </section>
+
+              <section class="m-page" id="archive-3">
+                <div class="m-page-inner">
+                  <img src="assets/archive_3.png" alt="Archive 3" class="m-page-bg">
+                  <button type="button" class="m-top-btn btn-home" data-action="home" aria-label="홈"><img src="assets/btn_home.png" alt=""></button>
+                  <button type="button" class="m-top-btn btn-back" data-action="back" data-back="archive" aria-label="뒤로가기"><img src="assets/btn_back.png" alt=""></button>
+                  <!-- 모바일 출판학회 전시 아카이브 사진 더미 인터랙션 영역 -->
+                  <div class="archive-photo-scatter-area m-archive-scatter" id="m-archive-publishing-scatter" aria-label="출판학회 전시 사진 더미"></div>
+                </div>
+              </section>
+
+              <section class="m-page" id="archive-4">
+                <div class="m-page-inner">
+                  <img src="assets/archive_4.png" alt="Archive 4" class="m-page-bg">
+                  <button type="button" class="m-top-btn btn-home" data-action="home" aria-label="홈"><img src="assets/btn_home.png" alt=""></button>
+                  <button type="button" class="m-top-btn btn-back" data-action="back" data-back="archive" aria-label="뒤로가기"><img src="assets/btn_back.png" alt=""></button>
+                  <!-- 모바일 유학생 한국어도우미 아카이브 사진 더미 인터랙션 영역 -->
+                  <div class="archive-photo-scatter-area m-archive-scatter" id="m-archive-korean-scatter" aria-label="유학생 한국어도우미 사진 더미"></div>
+                </div>
+              </section>
+
+              <section class="m-page" id="archive-5">
+                <div class="m-page-inner">
+                  <img src="assets/archive_5.png" alt="Archive 5" class="m-page-bg">
+                  <button type="button" class="m-top-btn btn-home" data-action="home" aria-label="홈"><img src="assets/btn_home.png" alt=""></button>
+                  <button type="button" class="m-top-btn btn-back" data-action="back" data-back="archive" aria-label="뒤로가기"><img src="assets/btn_back.png" alt=""></button>
+                  <!-- 모바일 시공사 인턴 아카이브 사진 더미 인터랙션 영역 -->
+                  <div class="archive-photo-scatter-area m-archive-scatter" id="m-archive-sigongsa-scatter" aria-label="시공사 인턴 사진 더미"></div>
+                </div>
+              </section>
+
+              <section class="m-page" id="archive-6">
+                <div class="m-page-inner">
+                  <img src="assets/archive_6.png" alt="Archive 6" class="m-page-bg">
+                  <button type="button" class="m-top-btn btn-home" data-action="home" aria-label="홈"><img src="assets/btn_home.png" alt=""></button>
+                  <button type="button" class="m-top-btn btn-back" data-action="back" data-back="archive" aria-label="뒤로가기"><img src="assets/btn_back.png" alt=""></button>
+                  <!-- 모바일 사회혁신 리빙랩 아카이브 사진 더미 인터랙션 영역 -->
+                  <div class="archive-photo-scatter-area m-archive-scatter" id="m-archive-social-scatter" aria-label="사회혁신 리빙랩 사진 더미"></div>
+                </div>
+              </section>
+
+              <section class="m-page" id="archive-7">
+                <div class="m-page-inner">
+                  <img src="assets/archive_7.png" alt="Archive 7" class="m-page-bg">
+                  <button type="button" class="m-top-btn btn-home" data-action="home" aria-label="홈"><img src="assets/btn_home.png" alt=""></button>
+                  <button type="button" class="m-top-btn btn-back" data-action="back" data-back="archive" aria-label="뒤로가기"><img src="assets/btn_back.png" alt=""></button>
+                  <!-- 모바일 대만 전공연수 아카이브 사진 더미 인터랙션 영역 -->
+                  <div class="archive-photo-scatter-area m-archive-scatter" id="m-archive-taiwan-scatter" aria-label="대만 전공연수 사진 더미"></div>
+                </div>
+              </section>
+
+              <section class="m-page" id="archive-8">
+                <div class="m-page-inner">
+                  <img src="assets/archive_8.png" alt="Archive 8" class="m-page-bg">
+                  <button type="button" class="m-top-btn btn-home" data-action="home" aria-label="홈"><img src="assets/btn_home.png" alt=""></button>
+                  <button type="button" class="m-top-btn btn-back" data-action="back" data-back="archive" aria-label="뒤로가기"><img src="assets/btn_back.png" alt=""></button>
+                </div>
+              </section>
+
+              <section class="m-page" id="archive-9">
+                <div class="m-page-inner">
+                  <img src="assets/archive_9.png" alt="Archive 9" class="m-page-bg">
+                  <button type="button" class="m-top-btn btn-home" data-action="home" aria-label="홈"><img src="assets/btn_home.png" alt=""></button>
+                  <button type="button" class="m-top-btn btn-back" data-action="back" data-back="archive" aria-label="뒤로가기"><img src="assets/btn_back.png" alt=""></button>
+                  <!-- 모바일 졸업전시 아카이브 사진 더미 인터랙션 영역 -->
+                  <div class="archive-photo-scatter-area m-archive-scatter" id="m-archive-scatter" aria-label="졸업전시 사진 더미"></div>
+                </div>
+              </section>
+
+              <section class="m-page" id="archive-10">
+                <div class="m-page-inner">
+                  <img src="assets/archive_10.png" alt="Archive 10" class="m-page-bg">
+                  <button type="button" class="m-top-btn btn-home" data-action="home" aria-label="홈"><img src="assets/btn_home.png" alt=""></button>
+                  <button type="button" class="m-top-btn btn-back" data-action="back" data-back="archive" aria-label="뒤로가기"><img src="assets/btn_back.png" alt=""></button>
+                </div>
+              </section>
+
+              <!-- WORKS -->
+              <section class="m-page" id="works">
+                <div class="m-page-inner">
+                  <img src="assets/works_bg.png" alt="WORKS" class="m-page-bg">
+                  <button type="button" class="m-top-btn btn-home" data-action="home" aria-label="홈"><img src="assets/btn_home.png" alt=""></button>
+                  <button type="button" class="m-top-btn btn-back" data-action="back" aria-label="뒤로가기"><img src="assets/btn_back.png" alt=""></button>
+                  <button type="button" class="m-works-btn w-btn-1" data-target="works-1" aria-label="Works 1">
+                    <img src="assets/works_blue_1.png" alt="Works 1" class="btn-img-blue">
+                    <img src="assets/works_white_1.png" alt="Works 1" class="btn-img-white">
+                  </button>
+                  <button type="button" class="m-works-btn w-btn-2" data-target="works-2" aria-label="Works 2">
+                    <img src="assets/works_blue_2.png" alt="Works 2" class="btn-img-blue">
+                    <img src="assets/works_white_2.png" alt="Works 2" class="btn-img-white">
+                  </button>
+                  <button type="button" class="m-works-btn w-btn-3" data-target="works-3" aria-label="Works 3">
+                    <img src="assets/works_blue_3.png" alt="Works 3" class="btn-img-blue">
+                    <img src="assets/works_white_3.png" alt="Works 3" class="btn-img-white">
+                  </button>
+                  <button type="button" class="m-works-btn w-btn-4" data-target="works-4" aria-label="Works 4">
+                    <img src="assets/works_blue_4.png" alt="Works 4" class="btn-img-blue">
+                    <img src="assets/works_white_4.png" alt="Works 4" class="btn-img-white">
+                  </button>
+                  <button type="button" class="m-works-btn w-btn-5" data-target="works-5" aria-label="Works 5">
+                    <img src="assets/works_blue_5.png" alt="Works 5" class="btn-img-blue">
+                    <img src="assets/works_white_5.png" alt="Works 5" class="btn-img-white">
+                  </button>
+                  <button type="button" class="m-works-btn w-btn-6" data-target="works-civic" aria-label="Works Civic">
+                    <img src="assets/works_blue_6.png" alt="Works Civic" class="btn-img-blue">
+                    <img src="assets/works_white_6.png" alt="Works Civic" class="btn-img-white">
+                  </button>
+                  <button type="button" class="m-works-btn w-btn-7" data-target="works-6" aria-label="Works 6">
+                    <img src="assets/works_blue_7.png" alt="Works 6" class="btn-img-blue">
+                    <img src="assets/works_white_7.png" alt="Works 6" class="btn-img-white">
+                  </button>
+                </div>
+              </section>
+
+              <!-- WORKS DETAIL PAGES (1~6 & CIVIC) -->
+              <section class="m-page" id="works-1">
+                <div class="m-page-inner">
+                  <img src="assets/works_1.png" alt="Works 1" class="m-page-bg">
+                  <button type="button" class="m-top-btn btn-home" data-action="home" aria-label="홈"><img src="assets/btn_home.png" alt=""></button>
+                  <button type="button" class="m-top-btn btn-back" data-action="back" data-back="works" aria-label="뒤로가기"><img src="assets/btn_back.png" alt=""></button>
+                  <a href="https://naver20011203-lgtm.github.io/jihwabooks-new/?_t=1795760434596" target="_blank" rel="noopener noreferrer" class="m-mockup-click-link" style="left: 3.483%; top: 35.326%; width: 6.343%; height: 1.001%;" aria-label="게임 접속 링크"></a>
+                  <a href="https://naver20011203-lgtm.github.io/jihwabooks-new/?_t=1795760434596" target="_blank" rel="noopener noreferrer" class="m-link-btn link-game" aria-label="게임 접속 링크"><img src="assets/btn_link_game.png" alt="게임 접속 링크"></a>
+                  <button type="button" class="m-works-all-btn" data-action="open-landscape" aria-label="전체보기"><img src="assets/btn_works_all.png" alt="전체보기"></button>
+                </div>
+              </section>
+
+              <section class="m-page" id="works-2">
+                <div class="m-page-inner">
+                  <img src="assets/works_2.png" alt="Works 2" class="m-page-bg">
+                  <button type="button" class="m-top-btn btn-home" data-action="home" aria-label="홈"><img src="assets/btn_home.png" alt=""></button>
+                  <button type="button" class="m-top-btn btn-back" data-action="back" data-back="works" aria-label="뒤로가기"><img src="assets/btn_back.png" alt=""></button>
+                  <button type="button" class="m-works-all-btn" data-action="open-landscape" aria-label="전체보기"><img src="assets/btn_works_all.png" alt="전체보기"></button>
+                </div>
+              </section>
+
+              <section class="m-page" id="works-3">
+                <div class="m-page-inner">
+                  <img src="assets/works_3.png" alt="Works 3" class="m-page-bg">
+                  <button type="button" class="m-top-btn btn-home" data-action="home" aria-label="홈"><img src="assets/btn_home.png" alt=""></button>
+                  <button type="button" class="m-top-btn btn-back" data-action="back" data-back="works" aria-label="뒤로가기"><img src="assets/btn_back.png" alt=""></button>
+                  <a href="https://chromewebstore.google.com/detail/%EC%B6%A9%EB%8F%99%EA%B5%AC%EB%A7%A4-%EB%B0%A9%EC%A7%80%ED%84%B1/ecdidmcioncgambjjngjbpchfkpngfgj" target="_blank" rel="noopener noreferrer" class="m-mockup-click-link" style="left: 3.483%; top: 34.068%; width: 11.132%; height: 1.001%;" aria-label="확장 프로그램 다운로드 링크"></a>
+                  <a href="https://jigujeogu.github.io/jeogu_quiz/" target="_blank" rel="noopener noreferrer" class="m-mockup-click-link" style="left: 3.483%; top: 35.498%; width: 8.209%; height: 1.001%;" aria-label="퀴즈 게임 접속 링크"></a>
+                  <a href="https://chromewebstore.google.com/detail/%EC%B6%A9%EB%8F%99%EA%B5%AC%EB%A7%A4-%EB%B0%A9%EC%A7%80%ED%84%B1/ecdidmcioncgambjjngjbpchfkpngfgj" target="_blank" rel="noopener noreferrer" class="m-link-btn link-ext" aria-label="확장 프로그램 다운로드 링크"><img src="assets/btn_link_ext.png" alt="확장 프로그램 다운로드 링크"></a>
+                  <a href="https://jigujeogu.github.io/jeogu_quiz/" target="_blank" rel="noopener noreferrer" class="m-link-btn link-quiz" aria-label="퀴즈 게임 접속 링크"><img src="assets/btn_link_quiz.png" alt="퀴즈 게임 접속 링크"></a>
+                  <button type="button" class="m-works-all-btn" data-action="open-landscape" aria-label="전체보기"><img src="assets/btn_works_all.png" alt="전체보기"></button>
+                </div>
+              </section>
+
+              <section class="m-page" id="works-4">
+                <div class="m-page-inner">
+                  <img src="assets/works_4.png" alt="Works 4" class="m-page-bg">
+                  <button type="button" class="m-top-btn btn-home" data-action="home" aria-label="홈"><img src="assets/btn_home.png" alt=""></button>
+                  <button type="button" class="m-top-btn btn-back" data-action="back" data-back="works" aria-label="뒤로가기"><img src="assets/btn_back.png" alt=""></button>
+                  <button type="button" class="m-works-all-btn" data-action="open-landscape" aria-label="전체보기"><img src="assets/btn_works_all.png" alt="전체보기"></button>
+                </div>
+              </section>
+
+              <section class="m-page" id="works-5">
+                <div class="m-page-inner">
+                  <img src="assets/works_5.png" alt="Works 5" class="m-page-bg">
+                  <button type="button" class="m-top-btn btn-home" data-action="home" aria-label="홈"><img src="assets/btn_home.png" alt=""></button>
+                  <button type="button" class="m-top-btn btn-back" data-action="back" data-back="works" aria-label="뒤로가기"><img src="assets/btn_back.png" alt=""></button>
+                  <button type="button" class="m-works-all-btn" data-action="open-landscape" aria-label="전체보기"><img src="assets/btn_works_all.png" alt="전체보기"></button>
+                </div>
+              </section>
+
+              <section class="m-page" id="works-civic">
+                <div class="m-page-inner">
+                  <img src="assets/works_civic.png" alt="Works Civic" class="m-page-bg">
+                  <button type="button" class="m-top-btn btn-home" data-action="home" aria-label="홈"><img src="assets/btn_home.png" alt=""></button>
+                  <button type="button" class="m-top-btn btn-back" data-action="back" data-back="works" aria-label="뒤로가기"><img src="assets/btn_back.png" alt=""></button>
+                  <button type="button" class="m-works-all-btn" data-action="open-landscape" aria-label="전체보기"><img src="assets/btn_works_all.png" alt="전체보기"></button>
+                </div>
+              </section>
+
+              <section class="m-page" id="works-6">
+                <div class="m-page-inner">
+                  <img src="assets/works_6.png" alt="Works 6" class="m-page-bg">
+                  <button type="button" class="m-top-btn btn-home" data-action="home" aria-label="홈"><img src="assets/btn_home.png" alt=""></button>
+                  <button type="button" class="m-top-btn btn-back" data-action="back" data-back="works" aria-label="뒤로가기"><img src="assets/btn_back.png" alt=""></button>
+                  <button type="button" class="m-works-all-btn" data-action="open-landscape" aria-label="전체보기"><img src="assets/btn_works_all.png" alt="전체보기"></button>
+                </div>
+              </section>
+
+              <!-- WORKS 가로 전체보기 화면 (PDF 포트폴리오 가로 회전 뷰어) -->
+              <section class="m-page" id="works-landscape">
+                <div class="m-page-inner">
+                  <img src="assets/works_landscape_bg.png" alt="WORKS 가로 전체보기" class="m-page-bg">
+                  
+                  <!-- 중앙 PDF 포트폴리오 뷰어 영역 (우측 90도 회전 및 꽉 채움) -->
+                  <div class="m-landscape-viewer" id="works-pdf-viewer">
+                    <img src="assets/works_landscape_content.png" alt="포트폴리오 가로보기" id="works-landscape-media" class="m-landscape-media">
+                    <div class="m-landscape-links-wrap" id="m-landscape-links-wrap">
+                      <a href="https://naver20011203-lgtm.github.io/jihwabooks-new/?_t=1795760434596" target="_blank" rel="noopener noreferrer" class="m-landscape-click-link" id="m-landscape-link-game" aria-label="게임 접속 링크" style="left: 22.139%; top: 3.429%; width: 3.980%; height: 6.368%;"></a>
+                      <a href="https://chromewebstore.google.com/detail/%EC%B6%A9%EB%8F%99%EA%B5%AC%EB%A7%A4-%EB%B0%A9%EC%A7%80%ED%84%B1/ecdidmcioncgambjjngjbpchfkpngfgj" target="_blank" rel="noopener noreferrer" class="m-landscape-click-link" id="m-landscape-link-ext" aria-label="확장 프로그램 다운로드 링크" style="left: 27.152%; top: 3.485%; width: 3.981%; height: 11.136%;"></a>
+                      <a href="https://jigujeogu.github.io/jeogu_quiz/" target="_blank" rel="noopener noreferrer" class="m-landscape-click-link" id="m-landscape-link-quiz" aria-label="퀴즈 게임 접속 링크" style="left: 21.623%; top: 3.485%; width: 3.981%; height: 8.227%;"></a>
+                    </div>
+                  </div>
+
+                  <!-- 이전 버튼 (위쪽 / 가로 모드 기준 좌측 화살표) -->
+                  <button type="button" class="m-landscape-nav-btn btn-prev" id="btn-landscape-prev" aria-label="이전 페이지">
+                    <img src="assets/btn_landscape_arrow_up.png" alt="이전">
+                  </button>
+
+                  <!-- 다음 버튼 (아래쪽 / 가로 모드 기준 우측 화살표) -->
+                  <button type="button" class="m-landscape-nav-btn btn-next" id="btn-landscape-next" aria-label="다음 페이지">
+                    <img src="assets/btn_landscape_arrow_down.png" alt="다음">
+                  </button>
+
+                  <!-- 페이지 척도 (1/3 형태) -->
+                  <div class="m-landscape-page-counter" id="works-landscape-counter" aria-live="polite">1/3</div>
+
+                  <!-- 닫기 (X) 버튼: sample_works_전체보기.png 위치 기준 -->
+                  <button type="button" class="m-landscape-close-btn" data-action="close-landscape" aria-label="닫기">
+                    <img src="assets/btn_close.png" alt="닫기">
+                  </button>
+                </div>
+              </section>
+
+              <!-- PERSONAL STATEMENT -->
+              <section class="m-page" id="statement">
+                <div class="m-page-inner">
+                  <img src="assets/statement_bg.png" alt="PERSONAL STATEMENT" class="m-page-bg">
+                  <button type="button" class="m-top-btn btn-home" data-action="home" aria-label="홈"><img src="assets/btn_home.png" alt=""></button>
+                  <button type="button" class="m-top-btn btn-back" data-action="back" aria-label="뒤로가기"><img src="assets/btn_back.png" alt=""></button>
+                  <button type="button" class="m-statement-btn s-btn-1" data-target="statement-1" aria-label="직무 관련 역량과 강점"><img src="assets/statement_btn_1.png" alt="직무 관련 역량과 강점"></button>
+                  <button type="button" class="m-statement-btn s-btn-2" data-target="statement-2" aria-label="팀 프로젝트 문제 해결"><img src="assets/statement_btn_2.png" alt="팀 프로젝트 문제 해결"></button>
+                  <button type="button" class="m-statement-btn s-btn-3" data-target="statement-3" aria-label="학업을 통해 배운 점"><img src="assets/statement_btn_3.png" alt="학업을 통해 배운 점"></button>
+                  <button type="button" class="m-statement-btn s-btn-4" data-target="statement-4" aria-label="삶에서의 도전과 성장"><img src="assets/statement_btn_4.png" alt="삶에서의 도전과 성장"></button>
+                </div>
+              </section>
+
+              <!-- PERSONAL STATEMENT 1. 직무 관련 역량과 강점 -->
+              <section class="m-page card-r1296" id="statement-1-1">
+                <div class="m-page-inner">
+                  <img src="assets/statement_1_1.png" alt="직무 관련 역량과 강점 1/3" class="m-page-bg">
+                  <button type="button" class="m-top-btn btn-home" data-action="home" aria-label="홈"><img src="assets/btn_home.png" alt=""></button>
+                  <button type="button" class="m-top-btn btn-back" data-action="back" data-back="statement" aria-label="뒤로가기"><img src="assets/btn_back.png" alt=""></button>
+                  <button type="button" class="m-nav-btn pos-right" data-go="statement-1-2" aria-label="다음"><img src="assets/btn_next.png" alt=""></button>
+                </div>
+              </section>
+              <section class="m-page card-r1296" id="statement-1-2">
+                <div class="m-page-inner">
+                  <img src="assets/statement_1_2.png" alt="직무 관련 역량과 강점 2/3" class="m-page-bg">
+                  <button type="button" class="m-top-btn btn-home" data-action="home" aria-label="홈"><img src="assets/btn_home.png" alt=""></button>
+                  <button type="button" class="m-top-btn btn-back" data-action="back" data-back="statement" aria-label="뒤로가기"><img src="assets/btn_back.png" alt=""></button>
+                  <button type="button" class="m-nav-btn pos-left" data-go="statement-1-1" aria-label="이전"><img src="assets/btn_prev.png" alt=""></button>
+                  <button type="button" class="m-nav-btn pos-right" data-go="statement-1-3" aria-label="다음"><img src="assets/btn_next.png" alt=""></button>
+                </div>
+              </section>
+              <section class="m-page card-r1296" id="statement-1-3">
+                <div class="m-page-inner">
+                  <img src="assets/statement_1_3.png" alt="직무 관련 역량과 강점 3/3" class="m-page-bg">
+                  <button type="button" class="m-top-btn btn-home" data-action="home" aria-label="홈"><img src="assets/btn_home.png" alt=""></button>
+                  <button type="button" class="m-top-btn btn-back" data-action="back" data-back="statement" aria-label="뒤로가기"><img src="assets/btn_back.png" alt=""></button>
+                  <button type="button" class="m-nav-btn pos-right" data-go="statement-1-2" aria-label="이전"><img src="assets/btn_prev.png" alt=""></button>
+                </div>
+              </section>
+
+              <!-- PERSONAL STATEMENT 2. 팀 프로젝트 문제 해결 -->
+              <section class="m-page card-r1296" id="statement-2-1">
+                <div class="m-page-inner">
+                  <img src="assets/statement_2_1.png" alt="팀 프로젝트 문제 해결 1/3" class="m-page-bg">
+                  <button type="button" class="m-top-btn btn-home" data-action="home" aria-label="홈"><img src="assets/btn_home.png" alt=""></button>
+                  <button type="button" class="m-top-btn btn-back" data-action="back" data-back="statement" aria-label="뒤로가기"><img src="assets/btn_back.png" alt=""></button>
+                  <button type="button" class="m-nav-btn pos-right" data-go="statement-2-2" aria-label="다음"><img src="assets/btn_next.png" alt=""></button>
+                </div>
+              </section>
+              <section class="m-page card-r1296" id="statement-2-2">
+                <div class="m-page-inner">
+                  <img src="assets/statement_2_2.png" alt="팀 프로젝트 문제 해결 2/3" class="m-page-bg">
+                  <button type="button" class="m-top-btn btn-home" data-action="home" aria-label="홈"><img src="assets/btn_home.png" alt=""></button>
+                  <button type="button" class="m-top-btn btn-back" data-action="back" data-back="statement" aria-label="뒤로가기"><img src="assets/btn_back.png" alt=""></button>
+                  <button type="button" class="m-nav-btn pos-left" data-go="statement-2-1" aria-label="이전"><img src="assets/btn_prev.png" alt=""></button>
+                  <button type="button" class="m-nav-btn pos-right" data-go="statement-2-3" aria-label="다음"><img src="assets/btn_next.png" alt=""></button>
+                </div>
+              </section>
+              <section class="m-page card-r1296" id="statement-2-3">
+                <div class="m-page-inner">
+                  <img src="assets/statement_2_3.png" alt="팀 프로젝트 문제 해결 3/3" class="m-page-bg">
+                  <button type="button" class="m-top-btn btn-home" data-action="home" aria-label="홈"><img src="assets/btn_home.png" alt=""></button>
+                  <button type="button" class="m-top-btn btn-back" data-action="back" data-back="statement" aria-label="뒤로가기"><img src="assets/btn_back.png" alt=""></button>
+                  <button type="button" class="m-nav-btn pos-right" data-go="statement-2-2" aria-label="이전"><img src="assets/btn_prev.png" alt=""></button>
+                </div>
+              </section>
+
+              <!-- PERSONAL STATEMENT 3. 학업을 통해 배운 점 -->
+              <section class="m-page card-r1296" id="statement-3-1">
+                <div class="m-page-inner">
+                  <img src="assets/statement_3_1.png" alt="학업을 통해 배운 점 1/2" class="m-page-bg">
+                  <button type="button" class="m-top-btn btn-home" data-action="home" aria-label="홈"><img src="assets/btn_home.png" alt=""></button>
+                  <button type="button" class="m-top-btn btn-back" data-action="back" data-back="statement" aria-label="뒤로가기"><img src="assets/btn_back.png" alt=""></button>
+                  <button type="button" class="m-nav-btn pos-right" data-go="statement-3-2" aria-label="다음"><img src="assets/btn_next.png" alt=""></button>
+                </div>
+              </section>
+              <section class="m-page card-r1296" id="statement-3-2">
+                <div class="m-page-inner">
+                  <img src="assets/statement_3_2.png" alt="학업을 통해 배운 점 2/2" class="m-page-bg">
+                  <button type="button" class="m-top-btn btn-home" data-action="home" aria-label="홈"><img src="assets/btn_home.png" alt=""></button>
+                  <button type="button" class="m-top-btn btn-back" data-action="back" data-back="statement" aria-label="뒤로가기"><img src="assets/btn_back.png" alt=""></button>
+                  <button type="button" class="m-nav-btn pos-right" data-go="statement-3-1" aria-label="이전"><img src="assets/btn_prev.png" alt=""></button>
+                </div>
+              </section>
+
+              <!-- PERSONAL STATEMENT 4. 삶에서의 도전과 성장 -->
+              <section class="m-page card-r1296" id="statement-4-1">
+                <div class="m-page-inner">
+                  <img src="assets/statement_4_1.png" alt="삶에서의 도전과 성장 1/3" class="m-page-bg">
+                  <button type="button" class="m-top-btn btn-home" data-action="home" aria-label="홈"><img src="assets/btn_home.png" alt=""></button>
+                  <button type="button" class="m-top-btn btn-back" data-action="back" data-back="statement" aria-label="뒤로가기"><img src="assets/btn_back.png" alt=""></button>
+                  <button type="button" class="m-nav-btn pos-right" data-go="statement-4-2" aria-label="다음"><img src="assets/btn_next.png" alt=""></button>
+                </div>
+              </section>
+              <section class="m-page card-r1296" id="statement-4-2">
+                <div class="m-page-inner">
+                  <img src="assets/statement_4_2.png" alt="삶에서의 도전과 성장 2/3" class="m-page-bg">
+                  <button type="button" class="m-top-btn btn-home" data-action="home" aria-label="홈"><img src="assets/btn_home.png" alt=""></button>
+                  <button type="button" class="m-top-btn btn-back" data-action="back" data-back="statement" aria-label="뒤로가기"><img src="assets/btn_back.png" alt=""></button>
+                  <button type="button" class="m-nav-btn pos-left" data-go="statement-4-1" aria-label="이전"><img src="assets/btn_prev.png" alt=""></button>
+                  <button type="button" class="m-nav-btn pos-right" data-go="statement-4-3" aria-label="다음"><img src="assets/btn_next.png" alt=""></button>
+                </div>
+              </section>
+              <section class="m-page card-r1296" id="statement-4-3">
+                <div class="m-page-inner">
+                  <img src="assets/statement_4_3.png" alt="삶에서의 도전과 성장 3/3" class="m-page-bg">
+                  <button type="button" class="m-top-btn btn-home" data-action="home" aria-label="홈"><img src="assets/btn_home.png" alt=""></button>
+                  <button type="button" class="m-top-btn btn-back" data-action="back" data-back="statement" aria-label="뒤로가기"><img src="assets/btn_back.png" alt=""></button>
+                  <button type="button" class="m-nav-btn pos-right" data-go="statement-4-2" aria-label="이전"><img src="assets/btn_prev.png" alt=""></button>
+                </div>
+              </section>
+
+            </div>
+          </div>
+
+          <!-- ========================================== -->
+          <!-- PC 보기 버전 -->
+          <!-- ========================================== -->
+          <div class="screen pc-screen" id="pc-screen">
+            <div class="pc-site-scroll" id="pc-site-scroll">
+              <section class="pc-page active" id="pc-home">
+                <div class="pc-page-inner">
+                  <img src="assets/pc_home_background.png" alt="JIEUN LEE - Brand &amp; Visual Designer" class="pc-page-bg">
+
+                  <!-- PC Archive 상단 네비게이션 버튼 (홈, 뒤로가기 - PC_home,뒤로가기_botton.png) -->
+                  <div class="pc-archive-top-nav" aria-label="Archive 상단 네비게이션">
+                    <button type="button" class="pc-nav-btn pc-btn-home" aria-label="홈으로">
+                      <img src="assets/pc_btn_home.png" alt="홈으로">
+                    </button>
+                    <button type="button" class="pc-nav-btn pc-btn-back" aria-label="뒤로가기">
+                      <img src="assets/pc_btn_back.png" alt="뒤로가기">
+                    </button>
+                  </div>
+
+                  <!-- 1. PROFILE -->
+                  <div class="pc-bar pc-bar-profile" data-target="profile" tabindex="0" role="button" aria-label="PROFILE">
+                    <button type="button" class="pc-more" data-action="expand-profile" aria-label="PROFILE 더보기"></button>
+                    <div class="pc-bar-panel">
+                      <div class="pc-bar-title">
+                        <span class="title-normal">PROFILE</span>
+                        <span class="title-shrunken">P<br>R<br>O<br>F<br>I<br>L<br>E</span>
+                      </div>
+                      <div class="pc-profile-expanded-inner">
+                        <img src="assets/pc_profile_expanded.png" alt="PROFILE 상세 정보">
+                        <button type="button" class="pc-profile-close-btn" aria-label="닫기">
+                          <img src="assets/pc_btn_close.png" alt="닫기">
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 2. ARCHIVE -->
+                  <div class="pc-bar pc-bar-archive" data-target="archive" tabindex="0" role="button" aria-label="ARCHIVE">
+                    <button type="button" class="pc-more" data-action="expand-archive" aria-label="ARCHIVE 더보기"></button>
+                    <div class="pc-bar-panel">
+                      <div class="pc-bar-title">
+                        <span class="title-normal">ARCHIVE</span>
+                        <span class="title-shrunken">A<br>R<br>C<br>H<br>I<br>V<br>E</span>
+                      </div>
+                      <div class="pc-archive-expanded-inner">
+                        <!-- 1. 아카이브 10개 버튼 그리드 화면 -->
+                        <div class="pc-archive-grid-view">
+                          <img src="assets/pc_archive_empty.png" alt="ARCHIVE 빈화면" class="pc-archive-bg-img">
+                          <div class="pc-archive-buttons-wrap">
+                            <div class="pc-archive-buttons-grid">
+                              <button type="button" class="pc-archive-item-btn" data-index="1" aria-label="aT 농식품 청년 스토리텔링 디자인단 2022"><img src="assets/pc_archive_btn_1.png" alt="aT 농식품 청년 스토리텔링 디자인단 2022"></button>
+                              <button type="button" class="pc-archive-item-btn" data-index="2" aria-label="(주)오픈스카이 대학생 멘토링 강사 2022 - 2023"><img src="assets/pc_archive_btn_2.png" alt="(주)오픈스카이 대학생 멘토링 강사 2022 - 2023"></button>
+                              <button type="button" class="pc-archive-item-btn" data-index="3" aria-label="경희대 국어국문학과 출판학회 디자인부 전시 2023"><img src="assets/pc_archive_btn_3.png" alt="경희대 국어국문학과 출판학회 디자인부 전시 2023"></button>
+                              <button type="button" class="pc-archive-item-btn" data-index="4" aria-label="경희대 유학생 한국어 도우미 대면 봉사 2023"><img src="assets/pc_archive_btn_4.png" alt="경희대 유학생 한국어 도우미 대면 봉사 2023"></button>
+                              <button type="button" class="pc-archive-item-btn" data-index="5" aria-label="(주)시공사 디지털 크리에이터 인턴십 2024"><img src="assets/pc_archive_btn_5.png" alt="(주)시공사 디지털 크리에이터 인턴십 2024"></button>
+                              <button type="button" class="pc-archive-item-btn" data-index="6" aria-label="로컬 브랜딩 사회혁신 프로그램 디자인팀 2024"><img src="assets/pc_archive_btn_6.png" alt="로컬 브랜딩 사회혁신 프로그램 디자인팀 2024"></button>
+                              <button type="button" class="pc-archive-item-btn" data-index="7" aria-label="대만 가오슝 국립대학 전공연수 2024"><img src="assets/pc_archive_btn_7.png" alt="대만 가오슝 국립대학 전공연수 2024"></button>
+                              <button type="button" class="pc-archive-item-btn" data-index="8" aria-label="ICYE 영국 Full-Time 해외봉사 2024-2025"><img src="assets/pc_archive_btn_8.png" alt="ICYE 영국 Full-Time 해외봉사 2024-2025"></button>
+                              <button type="button" class="pc-archive-item-btn" data-index="9" aria-label="졸업 전시 2026"><img src="assets/pc_archive_btn_9.png" alt="졸업 전시 2026"></button>
+                              <button type="button" class="pc-archive-item-btn" data-index="10" aria-label="DDP 디자인 대학 졸업전 2026"><img src="assets/pc_archive_btn_10.png" alt="DDP 디자인 대학 졸업전 2026"></button>
+                            </div>
+                          </div>
+                          <button type="button" class="pc-profile-close-btn pc-archive-close-btn" aria-label="닫기">
+                            <img src="assets/pc_btn_close.png" alt="닫기">
+                          </button>
+                        </div>
+
+                        <!-- 2. 아카이브 항목 상세 화면 (pc_archive_글자없음.png 기반) -->
+                        <div class="pc-archive-detail-view hidden">
+                          <img src="assets/pc_archive_detail_panel.png" alt="ARCHIVE 상세 내용" class="pc-archive-bg-img">
+                          <div class="pc-archive-detail-left">
+                            <div class="pc-archive-detail-title">ARCHIVE</div>
+                            <div class="pc-archive-detail-subtext" id="pc-archive-subtext"></div>
+                          </div>
+                          <button type="button" class="pc-profile-close-btn pc-archive-detail-close-btn" aria-label="목록으로">
+                            <img src="assets/pc_btn_close.png" alt="목록으로">
+                          </button>
+                          <!-- PC 졸업전시 아카이브 사진 더미 인터랙션 영역 (Item 9 졸업전시 선택 시 표시) -->
+                          <div class="archive-photo-scatter-area pc-archive-scatter hidden" id="pc-archive-scatter" aria-label="졸업전시 사진 더미"></div>
+                          <!-- PC aT 농식품 청년 스토리텔링 디자인단 아카이브 사진 더미 인터랙션 영역 (Item 1 선택 시 표시) -->
+                          <div class="archive-photo-scatter-area pc-archive-scatter hidden" id="pc-archive-at-scatter" aria-label="aT 농식품 청년 스토리텔링 디자인단 사진 더미"></div>
+                          <!-- PC 오픈스카이 멘토링 아카이브 사진 더미 인터랙션 영역 (Item 2 선택 시 표시) -->
+                          <div class="archive-photo-scatter-area pc-archive-scatter hidden" id="pc-archive-opensky-scatter" aria-label="오픈스카이 멘토링 사진 더미"></div>
+                          <!-- PC 출판학회 전시 아카이브 사진 더미 인터랙션 영역 (Item 3 출판학회 전시 선택 시 표시) -->
+                          <div class="archive-photo-scatter-area pc-archive-scatter hidden" id="pc-archive-publishing-scatter" aria-label="출판학회 전시 사진 더미"></div>
+                          <!-- PC 유학생 한국어도우미 아카이브 사진 더미 인터랙션 영역 (Item 4 유학생 한국어도우미 선택 시 표시) -->
+                          <div class="archive-photo-scatter-area pc-archive-scatter hidden" id="pc-archive-korean-scatter" aria-label="유학생 한국어도우미 사진 더미"></div>
+                          <!-- PC 시공사 인턴 아카이브 사진 더미 인터랙션 영역 (Item 5 시공사 인턴 선택 시 표시) -->
+                          <div class="archive-photo-scatter-area pc-archive-scatter hidden" id="pc-archive-sigongsa-scatter" aria-label="시공사 인턴 사진 더미"></div>
+                          <!-- PC 사회혁신 리빙랩 아카이브 사진 더미 인터랙션 영역 (Item 6 사회혁신 리빙랩 선택 시 표시) -->
+                          <div class="archive-photo-scatter-area pc-archive-scatter hidden" id="pc-archive-social-scatter" aria-label="사회혁신 리빙랩 사진 더미"></div>
+                          <!-- PC 대만 전공연수 아카이브 사진 더미 인터랙션 영역 (Item 7 대만 전공연수 선택 시 표시) -->
+                          <div class="archive-photo-scatter-area pc-archive-scatter hidden" id="pc-archive-taiwan-scatter" aria-label="대만 전공연수 사진 더미"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 3. PERSONAL STATEMENT -->
+                  <div class="pc-bar pc-bar-personal" data-target="personal" tabindex="0" role="button" aria-label="PERSONAL STATEMENT">
+                    <button type="button" class="pc-more" data-action="expand-personal" aria-label="PERSONAL STATEMENT 더보기"></button>
+                    <div class="pc-bar-panel">
+                      <div class="pc-bar-title">
+                        <span class="title-normal">PERSONAL<br>STATEMENT</span>
+                        <span class="title-shrunken">C<br>O<br>V<br>E<br>R<br><br>L<br>E<br>T<br>T<br>E<br>R</span>
+                      </div>
+                      <div class="pc-personal-expanded-inner">
+                        <!-- 1. PERSONAL STATEMENT 4개 버튼 목록 화면 (pc_persornal_참고.png 기반) -->
+                        <div class="pc-personal-grid-view">
+                          <img src="assets/pc_personal_bg.png" alt="PERSONAL STATEMENT 배경 및 내용" class="pc-personal-bg-img">
+                          <div class="pc-personal-buttons-wrap">
+                            <button type="button" class="pc-personal-item-btn p-btn-1" data-index="1" aria-label="학업을 통해 배운 점">
+                              <img src="assets/pc_statement_btn_1.png" alt="학업을 통해 배운 점">
+                            </button>
+                            <button type="button" class="pc-personal-item-btn p-btn-2" data-index="2" aria-label="팀 프로젝트 문제 해결">
+                              <img src="assets/pc_statement_btn_2.png" alt="팀 프로젝트 문제 해결">
+                            </button>
+                            <button type="button" class="pc-personal-item-btn p-btn-3" data-index="3" aria-label="직무 관련 역량과 강점">
+                              <img src="assets/pc_statement_btn_3.png" alt="직무 관련 역량과 강점">
+                            </button>
+                            <button type="button" class="pc-personal-item-btn p-btn-4" data-index="4" aria-label="삶에서의 도전과 성장">
+                              <img src="assets/pc_statement_btn_4.png" alt="삶에서의 도전과 성장">
+                            </button>
+                          </div>
+                          <button type="button" class="pc-profile-close-btn pc-personal-close-btn" aria-label="닫기">
+                            <img src="assets/pc_btn_close.png" alt="닫기">
+                          </button>
+                        </div>
+
+                        <!-- 2. PERSONAL STATEMENT 상세 화면 (pc_자소서1~4.png) -->
+                        <div class="pc-personal-detail-view hidden">
+                          <img src="assets/pc_statement_detail_1.png" alt="자기소개서 상세 내용" class="pc-personal-detail-img" id="pc-personal-detail-img">
+                          <button type="button" class="pc-profile-close-btn pc-personal-detail-close-btn" aria-label="목록으로">
+                            <img src="assets/pc_btn_close.png" alt="목록으로">
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 4. WORKS -->
+                  <div class="pc-bar pc-bar-works" data-target="works" tabindex="0" role="button" aria-label="WORKS">
+                    <button type="button" class="pc-more" data-target="works" aria-label="WORKS 더보기"></button>
+                    <div class="pc-bar-panel">
+                      <div class="pc-bar-title">
+                        <span class="title-normal">WORKS</span>
+                        <span class="title-shrunken">W<br>O<br>R<br>K<br>S</span>
+                      </div>
+                      <div class="pc-works-expanded-inner">
+                        <!-- WORKS 7개 버튼 목록 화면 (첨부된 새 배치 이미지 기반) -->
+                        <div class="pc-works-grid-view">
+                          <img src="assets/pc_works_bg.png" alt="WORKS 배경 및 제목" class="pc-works-bg-img">
+                          <div class="pc-works-buttons-wrap">
+                            <div class="pc-works-buttons-grid">
+                              <button type="button" class="pc-works-item-btn w-btn-1" data-index="1" aria-label="Works 1">
+                                <img src="assets/pc_works_btn_1.png" alt="Works 1" class="btn-img-blue">
+                                <img src="assets/pc_works_btn_white_1.png" alt="Works 1" class="btn-img-white">
+                              </button>
+                              <button type="button" class="pc-works-item-btn w-btn-2" data-index="2" aria-label="Works 2">
+                                <img src="assets/pc_works_btn_2.png" alt="Works 2" class="btn-img-blue">
+                                <img src="assets/pc_works_btn_white_2.png" alt="Works 2" class="btn-img-white">
+                              </button>
+                              <button type="button" class="pc-works-item-btn w-btn-3" data-index="3" aria-label="Works 3">
+                                <img src="assets/pc_works_btn_3.png" alt="Works 3" class="btn-img-blue">
+                                <img src="assets/pc_works_btn_white_3.png" alt="Works 3" class="btn-img-white">
+                              </button>
+                              <button type="button" class="pc-works-item-btn w-btn-civic" data-index="civic" aria-label="Works Civic">
+                                <img src="assets/pc_works_btn_civic.png" alt="Works Civic" class="btn-img-blue">
+                                <img src="assets/pc_works_btn_white_civic.png" alt="Works Civic" class="btn-img-white">
+                              </button>
+                              <button type="button" class="pc-works-item-btn w-btn-4" data-index="4" aria-label="Works 4">
+                                <img src="assets/pc_works_btn_4.png" alt="Works 4" class="btn-img-blue">
+                                <img src="assets/pc_works_btn_white_4.png" alt="Works 4" class="btn-img-white">
+                              </button>
+                              <button type="button" class="pc-works-item-btn w-btn-5" data-index="5" aria-label="Works 5">
+                                <img src="assets/pc_works_btn_5.png" alt="Works 5" class="btn-img-blue">
+                                <img src="assets/pc_works_btn_white_5.png" alt="Works 5" class="btn-img-white">
+                              </button>
+                              <button type="button" class="pc-works-item-btn w-btn-6" data-index="6" aria-label="Works 6">
+                                <img src="assets/pc_works_btn_6.png" alt="Works 6" class="btn-img-blue">
+                                <img src="assets/pc_works_btn_white_6.png" alt="Works 6" class="btn-img-white">
+                              </button>
+                            </div>
+                          </div>
+                          <button type="button" class="pc-profile-close-btn pc-works-close-btn" aria-label="닫기">
+                            <img src="assets/pc_btn_close.png" alt="닫기">
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- PC WORKS 상세 화면 (pc_works_sample.png 기준) -->
+                  <div class="pc-works-detail-view hidden" id="pc-works-detail-view">
+                    <img src="assets/pc_works_detail_1.png" alt="WORKS 상세" class="pc-works-detail-bg" id="pc-works-detail-bg">
+                    
+                    <!-- 목업 썸네일 내부 Click 링크 영역 (지화책방 / 지구저구) -->
+                    <div class="pc-works-mockup-links-wrap" id="pc-works-mockup-links-wrap">
+                      <a href="https://naver20011203-lgtm.github.io/jihwabooks-new/?_t=1795760434596" target="_blank" rel="noopener noreferrer" class="pc-click-link-btn" id="pc-mockup-link-game" aria-label="게임 접속 링크" style="left: 15.885%; top: 58.154%; width: 4.115%; height: 6.201%;"></a>
+                      <a href="https://chromewebstore.google.com/detail/%EC%B6%A9%EB%8F%99%EA%B5%AC%EB%A7%A4-%EB%B0%A9%EC%A7%80%ED%84%B1/ecdidmcioncgambjjngjbpchfkpngfgj" target="_blank" rel="noopener noreferrer" class="pc-click-link-btn" id="pc-mockup-link-ext" aria-label="확장 프로그램 다운로드 링크" style="left: 15.868%; top: 56.641%; width: 7.153%; height: 3.955%;"></a>
+                      <a href="https://jigujeogu.github.io/jeogu_quiz/" target="_blank" rel="noopener noreferrer" class="pc-click-link-btn" id="pc-mockup-link-quiz" aria-label="퀴즈 게임 접속 링크" style="left: 15.868%; top: 60.596%; width: 7.153%; height: 4.004%;"></a>
+                    </div>
+
+                    <!-- 좌측 축소 바 바로가기 터치 영역 -->
+                    <div class="pc-works-bar-nav-profile" data-target="profile" role="button" aria-label="PROFILE로 이동"></div>
+                    <div class="pc-works-bar-nav-archive" data-target="archive" role="button" aria-label="ARCHIVE로 이동"></div>
+                    <div class="pc-works-bar-nav-personal" data-target="personal" role="button" aria-label="PERSONAL STATEMENT로 이동"></div>
+
+                    <!-- 전체보기 버튼 (pc_전체보기_botton.png) -->
+                    <button type="button" class="pc-works-detail-btn-all" id="pc-works-detail-btn-all" aria-label="전체보기">
+                      <img src="assets/pc_btn_works_all.png" alt="전체보기">
+                    </button>
+                    <!-- 외부 링크 버튼들 -->
+                    <div class="pc-works-detail-links">
+                      <a href="https://naver20011203-lgtm.github.io/jihwabooks-new/?_t=1795760434596" target="_blank" rel="noopener noreferrer" class="pc-works-link-btn" id="pc-link-game" aria-label="게임 접속 링크">
+                        <img src="assets/pc_btn_link_game.png" alt="게임 접속 링크">
+                      </a>
+                      <a href="https://chromewebstore.google.com/detail/%EC%B6%A9%EB%8F%99%EA%B5%AC%EB%A7%A4-%EB%B0%A9%EC%A7%80%ED%84%B1/ecdidmcioncgambjjngjbpchfkpngfgj" target="_blank" rel="noopener noreferrer" class="pc-works-link-btn" id="pc-link-ext" aria-label="확장 프로그램 다운로드 링크">
+                        <img src="assets/pc_btn_link_ext.png" alt="확장 프로그램 다운로드 링크">
+                      </a>
+                      <a href="https://jigujeogu.github.io/jeogu_quiz/" target="_blank" rel="noopener noreferrer" class="pc-works-link-btn" id="pc-link-quiz" aria-label="퀴즈 게임 접속 링크">
+                        <img src="assets/pc_btn_link_quiz.png" alt="퀴즈 게임 접속 링크">
+                      </a>
+                    </div>
+                    <!-- 목록으로 돌아가기 버튼 (X 닫기) -->
+                    <button type="button" class="pc-profile-close-btn pc-works-detail-close-btn" id="pc-works-detail-close-btn" aria-label="목록으로">
+                      <img src="assets/pc_btn_close.png" alt="목록으로">
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PC WORKS 가로 전체보기 뷰어 (PC_WORKS_전체보기_sample.png 기준) -->
+              <div class="pc-works-landscape-viewer hidden" id="pc-works-landscape-viewer">
+                <!-- 상단 바 -->
+                <div class="pc-landscape-top-bar">
+                  <div class="pc-landscape-counter" id="pc-landscape-counter">1/13</div>
+                  <button type="button" class="pc-landscape-close-btn" id="pc-landscape-close-btn" aria-label="닫기">
+                    <img src="assets/pc_landscape_close.png" alt="닫기">
+                  </button>
+                </div>
+                <!-- 중앙 미디어 영역 -->
+                <div class="pc-landscape-media-wrap">
+                  <img src="assets/pc_works_1_pages/page_1.png" alt="포트폴리오 전체화면" class="pc-landscape-img" id="pc-landscape-img">
+                  <div class="pc-landscape-links-wrap" id="pc-landscape-links-wrap">
+                    <a href="https://naver20011203-lgtm.github.io/jihwabooks-new/?_t=1795760434596" target="_blank" rel="noopener noreferrer" class="pc-click-link-btn" id="pc-landscape-link-game" aria-label="게임 접속 링크" style="left: 3.434%; top: 73.890%; width: 6.417%; height: 3.980%;"></a>
+                    <a href="https://chromewebstore.google.com/detail/%EC%B6%A9%EB%8F%99%EA%B5%AC%EB%A7%A4-%EB%B0%A9%EC%A7%80%ED%84%B1/ecdidmcioncgambjjngjbpchfkpngfgj" target="_blank" rel="noopener noreferrer" class="pc-click-link-btn" id="pc-landscape-link-ext" aria-label="확장 프로그램 다운로드 링크" style="left: 3.485%; top: 68.868%; width: 11.136%; height: 3.980%;"></a>
+                    <a href="https://jigujeogu.github.io/jeogu_quiz/" target="_blank" rel="noopener noreferrer" class="pc-click-link-btn" id="pc-landscape-link-quiz" aria-label="퀴즈 게임 접속 링크" style="left: 3.485%; top: 74.397%; width: 8.227%; height: 3.980%;"></a>
+                  </div>
+                </div>
+                <!-- 하단 바 -->
+                <div class="pc-landscape-bottom-bar">
+                  <button type="button" class="pc-landscape-nav-btn pc-landscape-prev-btn" id="pc-landscape-prev-btn" aria-label="이전 페이지">
+                    <img src="assets/pc_landscape_arrow_prev.png" alt="이전">
+                  </button>
+                  <button type="button" class="pc-landscape-nav-btn pc-landscape-next-btn" id="pc-landscape-next-btn" aria-label="다음 페이지">
+                    <img src="assets/pc_landscape_arrow_next.png" alt="다음">
+                  </button>
+                </div>
+              </div>
+                </div>
+              </section>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

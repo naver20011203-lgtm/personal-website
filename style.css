@@ -1,0 +1,2064 @@
+/* ==========================================================================
+   JIEUN LEE PORTFOLIO - MAIN STYLESHEET
+   Brand Color: #36a7f2
+   Button Color: #e9e9e9
+   ========================================================================== */
+
+:root {
+  --brand-blue: #36a7f2;
+  --brand-blue-dark: #1b8cd4;
+  --brand-gray-bg: #e9e9e9;
+  --letterbox: #000000;
+  --bar-h: 52px;
+  --text-main: #1d2129;
+  --text-sub: #5f6876;
+  --border-light: #e5e8eb;
+  --font-main: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-en: 'Montserrat', sans-serif;
+  --transition-smooth: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-main);
+  background-color: var(--brand-blue);
+  color: var(--text-main);
+  overflow: hidden;
+  line-height: 1.6;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+  outline: none;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   1. 첫 번째 화면: 버전 고르기 스플래시 화면
+   - 배경(#36A7F2)과 중앙 이미지 사이에는 그림자/라운드 등 어떠한 효과도 없음
+   ========================================================================== */
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: var(--brand-blue);
+  display: flex;
+  overflow-x: hidden;
+  overflow-y: auto;
+  transition: opacity 0.4s ease;
+}
+
+.splash-screen.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 이미지 크기와 1:1로 일치하는 컨테이너 (margin:auto 로 정중앙 배치) */
+.splash-container {
+  position: relative;
+  margin: auto;
+  line-height: 0;
+}
+
+/* PC 접속: 화면 높이에 맞춰 중앙 배치, 나머지는 배경색으로 채움 */
+.splash-bg-img {
+  display: block;
+  height: 100vh;
+  height: 100dvh;
+  width: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* 2, 3번 오버레이 버튼: 이미지 내 버튼 위치와 정확히 일치 (원본 픽셀 기준 비율) */
+.splash-btn {
+  position: absolute;
+  display: block;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+  transition: opacity 0.2s ease;
+  background: var(--brand-gray-bg); /* 이미지 가장자리 반투명 픽셀 메움 */
+  cursor: pointer;
+}
+
+.splash-btn img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+/* 호버 시 버튼 전체 투명도 50% */
+.splash-btn:hover,
+.splash-btn:focus-visible {
+  opacity: 0.5;
+}
+
+/* 3번 PC 보기 버튼: x 414, y 1391, w 781, h 306 (원본 1608 x 3496) */
+.splash-btn.pc-btn {
+  left: 25.746%;
+  top: 39.788%;
+  width: 48.570%;
+  height: 8.753%;
+}
+
+/* 2번 MOBILE 보기 버튼: x 269, y 1800, w 1071, h 306 */
+.splash-btn.mobile-btn {
+  left: 16.729%;
+  top: 51.487%;
+  width: 66.604%;
+  height: 8.753%;
+}
+
+/* 모바일 접속(또는 이미지보다 세로로 긴 화면): 이미지를 화면 너비에 맞춤 */
+@media (max-width: 768px), (max-aspect-ratio: 1608/3496) {
+  .splash-container {
+    width: 100%;
+  }
+
+  .splash-bg-img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+
+/* ==========================================================================
+   2. 메인 전개 영역
+   ========================================================================== */
+.app-view {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  background-color: var(--letterbox);
+}
+
+.app-view.hidden {
+  display: none;
+}
+
+/* 상단 컨트롤 바 */
+.viewport-controller {
+  flex: 0 0 var(--bar-h);
+  height: var(--bar-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  background: var(--letterbox);
+  border-bottom: 1px solid #1c1c1c;
+  color: #fff;
+  font-size: 13px;
+}
+
+.ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #cfcfcf;
+  padding: 6px 10px;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  transition: color 0.2s;
+}
+
+.ctrl-btn:hover {
+  color: #fff;
+}
+
+.mode-toggle {
+  display: flex;
+  border: 1px solid #333;
+}
+
+.mode-btn {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 700; /* Pretendard Bold */
+  letter-spacing: 0.5px;
+  color: #8a8a8a;
+  padding: 6px 14px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.mode-btn:hover {
+  color: #fff;
+}
+
+.mode-btn.active {
+  background: var(--brand-blue);
+  color: #fff;
+}
+
+/* ==========================================================================
+   스테이지 & 캔버스
+   - 선택한 버전 화면 바깥 영역은 블랙
+   - 캔버스 크기/배율은 script.js 에서 계산
+   ========================================================================== */
+.stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--letterbox);
+}
+
+.canvas-box {
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  background: #fff;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  overflow: hidden;
+}
+
+.canvas[data-mode="mobile"] .mobile-screen,
+.canvas[data-mode="pc"] .pc-screen {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   모바일 보기 버전
+   ========================================================================== */
+.mobile-screen {
+  background: var(--brand-blue);
+}
+
+.mobile-site-scroll {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  background: var(--brand-blue);
+}
+
+.mobile-site-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* 각 모바일 화면(페이지): 이미지를 화면 너비에 맞춤, 한 번에 하나만 표시 */
+.m-page {
+  display: none;
+  flex-shrink: 0;
+  width: 100%;
+  margin: auto 0; /* 화면보다 짧으면 세로 중앙 */
+}
+
+.m-page.active {
+  display: block;
+}
+
+.m-page-inner {
+  position: relative;
+  width: 100%;
+  line-height: 0;
+}
+
+.m-page-bg {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* 바 (원본 1608 x 3496 기준 픽셀 위치를 비율로 환산)
+   - .m-bar       : 제자리에 고정된 투명 영역 (호버 판정)
+   - .m-bar-panel : 실제로 보이고 회전하는 바
+   - .m-more      : 바 아래에 깔린 더보기 버튼 (바가 회전하면 드러남) */
+.m-bar {
+  position: absolute;
+  z-index: 1;
+  width: 26.368%;   /* 424px */
+  height: 35.784%;  /* 1251px */
+  cursor: pointer;
+}
+
+.m-bar:hover,
+.m-bar:focus-within {
+  z-index: 2;
+}
+
+.m-bar-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 2;       /* 더보기 버튼 위에 덮임 */
+  display: block;
+  background: var(--brand-gray-bg);
+  transform-origin: 50% 0;  /* 바의 상단 중앙 고정점 */
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 소수점 렌더링 시 바 아래 배경 이미지가 1px 비치지 않도록 덮개 */
+.m-bar-panel::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: var(--brand-gray-bg);
+  pointer-events: none;
+}
+
+.m-bar-panel img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* 호버 시 회전: 좌측 바 35도, 우측 바 -35도 */
+.bar-profile:hover .m-bar-panel,
+.bar-profile:focus-within .m-bar-panel,
+.bar-statement:hover .m-bar-panel,
+.bar-statement:focus-within .m-bar-panel {
+  transform: rotate(35deg);
+}
+
+.bar-archive:hover .m-bar-panel,
+.bar-archive:focus-within .m-bar-panel,
+.bar-works:hover .m-bar-panel,
+.bar-works:focus-within .m-bar-panel {
+  transform: rotate(-35deg);
+}
+
+.bar-profile   { left: 20.460%; top: 13.387%; } /* x 329, y 468 */
+.bar-archive   { left: 54.353%; top: 13.387%; } /* x 874, y 468 */
+.bar-statement { left: 20.460%; top: 52.174%; } /* x 329, y 1824 */
+.bar-works     { left: 54.353%; top: 52.174%; } /* x 874, y 1824 */
+
+/* 더보기 버튼 (118 x 57) - 배경 이미지의 더보기 위치에 그대로 겹침 */
+.m-more {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  width: 27.830%;   /* 118 / 424 */
+  height: 4.556%;   /* 57 / 1251 */
+  padding: 0;
+  border-radius: 0;
+  background: var(--brand-gray-bg); /* 이미지 가장자리 반투명 픽셀 메움 */
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.m-more img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* 호버 시 버튼 전체 투명도 50% */
+.m-more:hover,
+.m-more:focus-visible {
+  opacity: 0.5;
+}
+
+/* 바 기준 위치 (sample_더보기위치.png 기준, 배경 좌표)
+   PROFILE x 611 / ARCHIVE x 880 (y 1644), STATEMENT x 611 / WORKS x 880 (y 3015) */
+.bar-profile .m-more   { left: 66.509%; top: 94.005%; } /* 611-329, 1644-468  */
+.bar-archive .m-more   { left: 1.415%;  top: 94.005%; } /* 880-874, 1644-468  */
+.bar-statement .m-more { left: 66.509%; top: 95.204%; } /* 611-329, 3015-1824 */
+.bar-works .m-more     { left: 1.415%;  top: 95.204%; } /* 880-874, 3015-1824 */
+
+/* ==========================================================================
+   PROFILE 화면 (profile-1 ~ 3) - 이전/다음 버튼, 상단 홈/뒤로가기 버튼
+   ========================================================================== */
+.m-nav-btn {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  top: 85.212%;     /* y 2979 / 3496 */
+  width: 2.114%;    /* 34 / 1608 */
+  height: 1.688%;   /* 59 / 3496 */
+  padding: 0;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+/* 버튼 이미지가 작아 터치하기 쉽도록 보이지 않는 클릭 영역 확장 */
+.m-nav-btn::before {
+  content: '';
+  position: absolute;
+  inset: -12px -5px;
+}
+
+.m-nav-btn img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* 호버 시 투명도 50% */
+.m-nav-btn:hover,
+.m-nav-btn:focus-visible {
+  opacity: 0.5;
+}
+
+/* 새 PROFILE 카드(오른쪽 끝 1302 → 1290)에 맞춰 12px 왼쪽으로 이동 */
+.m-nav-btn.pos-left  { left: 70.709%; } /* x 1137 / 1608 */
+.m-nav-btn.pos-right { left: 75.560%; } /* x 1215 / 1608 */
+
+/* 상단 홈 / 뒤로가기 버튼 */
+.m-top-btn {
+  position: absolute;
+  z-index: 10;
+  display: block;
+  top: 3.604%;      /* y 126 / 3496 */
+  padding: 0;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.m-top-btn::before {
+  content: '';
+  position: absolute;
+  inset: -10px;     /* 보이지 않는 터치 영역 확장 */
+}
+
+.m-top-btn img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* 호버 시 투명도 50% */
+.m-top-btn:hover,
+.m-top-btn:focus-visible {
+  opacity: 0.5;
+}
+
+.m-top-btn.btn-home {
+  left: 7.525%;     /* x 121 / 1608 */
+  width: 5.410%;    /* 87 / 1608 */
+  height: 1.888%;   /* 66 / 3496 */
+}
+
+.m-top-btn.btn-back {
+  left: 86.629%;    /* x 1393 / 1608 */
+  width: 5.535%;    /* 89 / 1608 */
+  height: 1.688%;   /* 59 / 3496 */
+}
+
+/* ==========================================================================
+   ARCHIVE 화면 - 항목 버튼 11개
+   (mobile_archive_sample.png 기준: x 414, y 795 / 버튼 w 379)
+   - 2열 5행 + 6행 중앙 1개
+   ========================================================================== */
+.m-archive-btn {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  width: 23.570%;   /* 379 / 1608 */
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: 0;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.m-archive-btn img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* 호버 시 투명도 50% */
+.m-archive-btn:hover,
+.m-archive-btn:focus-visible {
+  opacity: 0.5;
+}
+
+/* 열 위치 및 너비 (mobile archive file botton new.png 기준: 1608x3496) */
+.m-archive-btn.col-left   { left: 25.560%; width: 24.005%; } /* x 411 / 1608, w 386 */
+.m-archive-btn.col-right  { left: 51.679%; width: 23.881%; } /* x 831 / 1608, w 384 */
+
+/* 행 위치 및 높이 (mobile archive file botton new.png 기준: 1608x3496) */
+.a-row-1 { top: 23.627%; height: 7.981%; } /* y 826, h 279 */
+.a-row-2 { top: 34.697%; height: 8.095%; } /* y 1213, h 283 */
+.a-row-3 { top: 45.881%; height: 8.095%; } /* y 1604, h 283 */
+.a-row-4 { top: 57.094%; height: 8.095%; } /* y 1996, h 283 */
+.a-row-5 { top: 68.307%; height: 8.066%; } /* y 2388, h 282 */
+
+/* ==========================================================================
+   ARCHIVE PHOTO 화면 - 회색 직사각형 빈칸 및 둥둥 떠다니는 원
+   - gray area: y 469 ~ 3073 / 3496 (top: 13.415%, height: 74.514%), w: 100%
+   ========================================================================== */
+.archive-photo-container {
+  position: absolute;
+  top: 13.415%;     /* 469 / 3496 */
+  left: 0;
+  width: 100%;
+  height: 74.514%;  /* 2605 / 3496 */
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.floating-circle {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-drag: none;
+  will-change: transform;
+}
+
+.floating-circle img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   WORKS 화면 - 항목 버튼 7개
+   (mobile_works_참고(new).png 기준: x 561, y 799, 1100, 1400, 1701, 2002, 2303, 2604 / 버튼 w 486, h 238)
+   - 호버 시 각각 mobile_works_white(new).png 모습으로 전환 (한 번에 하나씩)
+   ========================================================================== */
+.m-works-btn {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  left: 34.888%;    /* 561 / 1608 */
+  width: 30.224%;   /* 486 / 1608 */
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.m-works-btn img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: opacity 0.15s ease;
+}
+
+.m-works-btn .btn-img-blue {
+  opacity: 1;
+  z-index: 1;
+}
+
+.m-works-btn .btn-img-white {
+  opacity: 0;
+  z-index: 2;
+}
+
+/* 호버 시 흰색 버튼 모습으로 전환 */
+.m-works-btn:hover .btn-img-blue,
+.m-works-btn:focus-visible .btn-img-blue {
+  opacity: 0;
+}
+
+.m-works-btn:hover .btn-img-white,
+.m-works-btn:focus-visible .btn-img-white {
+  opacity: 1;
+}
+
+.w-btn-1 { top: 22.855%; height: 6.808%; } /* y 799, h 238 */
+.w-btn-2 { top: 31.465%; height: 6.808%; } /* y 1100, h 238 */
+.w-btn-3 { top: 40.046%; height: 6.808%; } /* y 1400, h 238 */
+.w-btn-4 { top: 48.656%; height: 6.808%; } /* y 1701, h 238 */
+.w-btn-5 { top: 57.265%; height: 6.808%; } /* y 2002, h 238 */
+.w-btn-6 { top: 65.875%; height: 6.808%; } /* y 2303, h 238 */
+.w-btn-7 { top: 74.485%; height: 6.808%; } /* y 2604, h 238 */
+
+/* ==========================================================================
+   WORKS 상세 화면 - 전체보기 버튼 및 외부 접속 링크 버튼
+   ========================================================================== */
+.m-works-all-btn {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  left: 84.577%;    /* x 340 / 402 = 1360 / 1608 (mobile works sample new 기준) */
+  top: 88.902%;     /* y 777 / 874 = 3108 / 3496 */
+  width: 9.453%;    /* w 38 / 402 = 152 / 1608 */
+  height: 6.407%;   /* h 56 / 874 = 224 / 3496 */
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: 0;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.m-works-all-btn img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.m-works-all-btn:hover,
+.m-works-all-btn:focus-visible {
+  opacity: 0.5;
+}
+
+/* 외부 링크 버튼 공통 */
+.m-link-btn {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+  text-decoration: none;
+}
+
+.m-link-btn img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.m-link-btn:hover,
+.m-link-btn:focus-visible {
+  opacity: 0.5;
+}
+
+/* Works 1: 게임 접속 링크 */
+.link-game {
+  left: 4.789%;     /* x 77 / 1608 */
+  top: 89.273%;     /* y 3121 / 3496 */
+  width: 33.644%;   /* w 541 / 1608 */
+  height: 2.832%;   /* h 99 / 3496 */
+}
+
+/* Works 3: 확장 프로그램 다운로드 링크 */
+.link-ext {
+  left: 5.099%;     /* x 82 / 1608 */
+  top: 89.846%;     /* y 3141 / 3496 */
+  width: 49.502%;   /* w 796 / 1608 */
+  height: 2.145%;   /* h 75 / 3496 */
+}
+
+/* Works 3: 퀴즈 게임 접속 링크 */
+.link-quiz {
+  left: 5.037%;     /* x 81 / 1608 */
+  top: 93.564%;     /* y 3271 / 3496 */
+  width: 34.017%;   /* w 547 / 1608 */
+  height: 2.145%;   /* h 75 / 3496 */
+}
+
+/* 썸네일 목업 내부 원본 Click 링크 영역 */
+.m-mockup-click-link {
+  position: absolute;
+  cursor: pointer;
+  z-index: 10;
+  border-radius: 4px;
+}
+.m-mockup-click-link:hover {
+  background: rgba(255, 255, 255, 0.2);
+  outline: 2px dashed rgba(255, 255, 255, 0.6);
+}
+
+/* 모바일 가로 전체보기 뷰어 내부 첫화면 Click 링크 오버레이 */
+.m-landscape-links-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.m-landscape-click-link {
+  position: absolute;
+  pointer-events: auto;
+  cursor: pointer;
+  display: none;
+  border-radius: 4px;
+}
+
+.m-landscape-click-link.active {
+  display: block;
+}
+
+.m-landscape-click-link:hover {
+  background: rgba(255, 255, 255, 0.2);
+  outline: 2px dashed rgba(255, 255, 255, 0.6);
+}
+
+/* ==========================================================================
+   WORKS 가로 전체보기 (PDF 포트폴리오 가로 회전 뷰어)
+   (sample_works_전체보기.png 기준: 1608 x 3496)
+   - 파란 배경 (#36a7f2)
+   - 중앙 뷰어: y 319 ~ 3177 (높이 2858px, 16:9 가로 비율을 90도 회전한 비율)
+   - 다음 버튼: x 197, y 157 (59 x 34)
+   - 뒤로가기(이전) 버튼: x 177, y 3317 (59 x 34)
+   - 닫기(X) 버튼: x 1385, y 3298 (57 x 57)
+   - 페이지 척도: x 1397, y 175.5 중심, Pretendard Bold 15pt, 90도 회전
+   ========================================================================== */
+#works-landscape .m-page-inner {
+  background-color: #36a7f2;
+  container-type: inline-size;
+}
+
+.m-landscape-viewer {
+  position: absolute;
+  top: 9.125%;     /* 319 / 3496 */
+  left: 0;
+  width: 100%;     /* 1608 / 1608 */
+  height: 81.751%;  /* 2858 / 3496 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #36a7f2;
+}
+
+.m-landscape-viewer .m-landscape-media {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* 가로 16:9 규격 미디어/PDF를 90도 시계방향으로 회전하여 채울 때 사용하는 보조 클래스 */
+.m-landscape-viewer .rotate-cw-90 {
+  width: 177.736%;  /* 2858 / 1608 */
+  height: 56.263%;  /* 1608 / 2858 */
+  transform: rotate(90deg);
+  transform-origin: center center;
+  border: none;
+}
+
+/* 가로 전체보기 네비게이션 버튼 (이전 / 다음) */
+.m-landscape-nav-btn {
+  position: absolute;
+  z-index: 20;
+  display: block;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.m-landscape-nav-btn::before {
+  content: '';
+  position: absolute;
+  inset: -12px;     /* 터치 영역 확장 */
+}
+
+.m-landscape-nav-btn img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.m-landscape-nav-btn:hover,
+.m-landscape-nav-btn:focus-visible {
+  opacity: 0.5;
+}
+
+/* 이전 버튼 (portrait 기준 상단, 가로 모드 시 좌측 이전 화살표) */
+.m-landscape-nav-btn.btn-prev {
+  left: 12.251%;    /* 197 / 1608 */
+  top: 4.491%;      /* 157 / 3496 */
+  width: 3.669%;    /* 59 / 1608 */
+  height: 0.973%;   /* 34 / 3496 */
+}
+
+/* 다음 버튼 (portrait 기준 하단, 가로 모드 시 우측 다음 화살표) */
+.m-landscape-nav-btn.btn-next {
+  left: 11.007%;    /* 177 / 1608 */
+  top: 94.880%;     /* 3317 / 3496 */
+  width: 3.669%;    /* 59 / 1608 */
+  height: 0.973%;   /* 34 / 3496 */
+}
+
+/* 페이지 척도 (1/3) - Pretendard bold 15pt, 90도 회전 */
+.m-landscape-page-counter {
+  position: absolute;
+  z-index: 20;
+  left: 86.878%;    /* 1397 / 1608 */
+  top: 5.020%;      /* 175.5 / 3496 */
+  transform: translate(-50%, -50%) rotate(90deg);
+  transform-origin: center center;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+  font-weight: 700;
+  font-size: 3.5cqw; /* 첨부 사진 기준 비율 (컨테이너 대비 3.5%) */
+  line-height: 1;
+  color: #000000;
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* 닫기 (X) 버튼: sample_works_전체보기.png 기준 (x 1385, y 3298, 57 x 57) */
+.m-landscape-close-btn {
+  position: absolute;
+  z-index: 20;
+  display: block;
+  left: 86.132%;    /* 1385 / 1608 */
+  top: 94.336%;     /* 3298 / 3496 */
+  width: 3.545%;    /* 57 / 1608 */
+  height: 1.630%;   /* 57 / 3496 */
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.m-landscape-close-btn::before {
+  content: '';
+  position: absolute;
+  inset: -10px;     /* 터치 영역 확장 */
+}
+
+.m-landscape-close-btn img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.m-landscape-close-btn:hover,
+.m-landscape-close-btn:focus-visible {
+  opacity: 0.5;
+}
+
+/* ==========================================================================
+   PERSONAL STATEMENT 화면 - 항목 버튼 4개
+   (원본 이미지 위치 x 461, y 968 / 버튼 705 x 212, 간격 496)
+   ========================================================================== */
+.m-statement-btn {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  left: 28.669%;    /* 461 / 1608 */
+  width: 43.843%;   /* 705 / 1608 */
+  height: 6.064%;   /* 212 / 3496 */
+  padding: 0;
+  border-radius: 0;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.m-statement-btn img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* 호버 시 투명도 50% */
+.m-statement-btn:hover,
+.m-statement-btn:focus-visible {
+  opacity: 0.5;
+}
+
+.s-btn-1 { top: 27.689%; } /* y 968  */
+.s-btn-2 { top: 41.876%; } /* y 1464 */
+.s-btn-3 { top: 56.064%; } /* y 1960 */
+.s-btn-4 { top: 70.252%; } /* y 2456 */
+
+/* 항목 상세 화면: 이전/다음 버튼을 카드 오른쪽 끝에 맞춰 배치
+   (PROFILE 과 동일 규칙: 이전 = 카드 끝 - 153, 다음 = 카드 끝 - 75) */
+.card-r1287 .m-nav-btn.pos-left  { left: 70.522%; } /* x 1134 (카드 끝 1287) */
+.card-r1287 .m-nav-btn.pos-right { left: 75.373%; } /* x 1212 */
+.card-r1296 .m-nav-btn.pos-left  { left: 71.082%; } /* x 1143 (카드 끝 1296) */
+.card-r1296 .m-nav-btn.pos-right { left: 75.933%; } /* x 1221 */
+
+/* ==========================================================================
+   PC 보기 버전
+   - 1440 x 1024 캔버스 (디자인 원본 5760 x 4096)
+   ========================================================================== */
+.pc-screen {
+  position: absolute;
+  inset: 0;
+  background: var(--brand-blue);
+  overflow: hidden;
+}
+
+.pc-site-scroll {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.pc-page {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.pc-page-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  line-height: 0;
+}
+
+.pc-page-bg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* PC 바 (원본 5760 x 4096 기준)
+   - y: 1044 / 4096 (25.488%)
+   - h: 2264 / 4096 (55.273%)
+   - profile:  x: 1016 (17.639%), w: 767 (13.316%)
+   - archive:  x: 2000 (34.722%), w: 767 (13.316%)
+   - personal: x: 2984 (51.806%), w: 767 (13.316%)
+   - works:    x: 3968 (68.889%), w: 778 (13.507%)
+*/
+.pc-bar {
+  position: absolute;
+  top: 25.488%;
+  height: 55.273%;
+  z-index: 2;
+  cursor: pointer;
+  outline: none;
+  transition: left 0.7s cubic-bezier(0.25, 1, 0.5, 1),
+              width 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.pc-bar:hover {
+  z-index: 10;
+}
+
+/* 더보기 버튼 (바 뒤에 깔려 있으며, 호버 시 바가 회전하면 노출됨) */
+.pc-more {
+  position: absolute;
+  left: 0;
+  top: 87.633%;     /* y 3028 / 3450 */
+  width: 40.156%;   /* w 308 / 767 */
+  height: 48px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+/* 회색 바 패널 (텍스트와 분리된 순수 회색 바탕) */
+.pc-bar-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  background-color: var(--brand-gray-bg);
+  transform-origin: 50% 0;  /* 바의 상단 중앙 고정점 */
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+/* 바 상단 텍스트 타이틀 (Pretendard bold) */
+.pc-bar-title {
+  position: absolute;
+  top: 5.786%;      /* y 131 / 2264 */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  color: var(--brand-blue);
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 700;
+  font-size: 36px;  /* 참고창 ARCHIVE 비율과 크기에 맞춰 미세조정 */
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  text-align: center;
+  word-break: break-all;
+  overflow-wrap: break-word;
+  white-space: normal;
+  user-select: none;
+  pointer-events: none;
+  transition: width 0.7s cubic-bezier(0.25, 1, 0.5, 1),
+              font-size 0.7s ease,
+              line-height 0.7s ease,
+              opacity 0.4s ease;
+}
+
+.pc-bar-personal .pc-bar-title {
+  font-size: 24px;
+  line-height: 41px;
+  letter-spacing: -0.5px;
+}
+
+.pc-bar-title .title-normal {
+  display: block;
+}
+
+.pc-bar-title .title-shrunken {
+  display: none;
+}
+
+/* 바 기본 위치 */
+.pc-bar-profile  { left: 17.639%; width: 13.316%; }
+.pc-bar-archive  { left: 34.722%; width: 13.316%; }
+.pc-bar-personal { left: 51.806%; width: 13.316%; }
+.pc-bar-works    { left: 68.889%; width: 13.507%; }
+
+/* 호버 시 회전: 초기 홈 화면 상태에서만 작동 (창 닫힘 리셋 중에는 회전 비활성화) */
+.pc-screen:not(.expanded-profile):not(.expanded-archive):not(.expanded-personal):not(.expanded-works):not(.closing-reset) .pc-bar-profile:hover .pc-bar-panel,
+.pc-screen:not(.expanded-profile):not(.expanded-archive):not(.expanded-personal):not(.expanded-works):not(.closing-reset) .pc-bar-archive:hover .pc-bar-panel {
+  transform: rotate(35deg);
+}
+
+.pc-screen:not(.expanded-profile):not(.expanded-archive):not(.expanded-personal):not(.expanded-works):not(.closing-reset) .pc-bar-personal:hover .pc-bar-panel,
+.pc-screen:not(.expanded-profile):not(.expanded-archive):not(.expanded-personal):not(.expanded-works):not(.closing-reset) .pc-bar-works:hover .pc-bar-panel {
+  transform: rotate(-35deg);
+}
+
+.pc-screen.closing-reset .pc-bar-panel {
+  transform: none !important;
+}
+
+/* ==========================================================================
+   PC PROFILE 확장 인터랙션 (pc_profile_참고.png 기준)
+   ========================================================================== */
+.pc-screen.expanded-profile .pc-bar-panel {
+  transform: none !important; /* 확장 상태에서는 회전 비활성화 */
+}
+
+/* 1. PROFILE 바: 84.722%로 양옆 확장 */
+.pc-screen.expanded-profile .pc-bar-profile {
+  left: 2.731%;
+  width: 84.722%;
+  z-index: 5;
+  cursor: default;
+}
+
+.pc-screen.expanded-profile .pc-bar-profile .pc-bar-title {
+  opacity: 0; /* 확장 이미지 내에 타이틀이 포함되어 있으므로 fade out */
+}
+
+/* 2. 나머지 3개 바: 2.454%로 축소되어 우측에 정렬 */
+.pc-screen.expanded-profile .pc-bar-archive {
+  left: 88.519%;
+  width: 2.454%;
+  cursor: pointer;
+}
+.pc-screen.expanded-profile .pc-bar-personal {
+  left: 91.667%;
+  width: 2.454%;
+  cursor: pointer;
+}
+.pc-screen.expanded-profile .pc-bar-works {
+  left: 94.815%;
+  width: 2.454%;
+  cursor: pointer;
+}
+
+/* 축소된 바 호버 효과 */
+.pc-screen.expanded-profile .pc-bar:not(.pc-bar-profile):hover .pc-bar-panel,
+.pc-screen.expanded-archive .pc-bar:not(.pc-bar-archive):hover .pc-bar-panel,
+.pc-screen.expanded-personal .pc-bar:not(.pc-bar-personal):hover .pc-bar-panel,
+.pc-screen.expanded-works .pc-bar:not(.pc-bar-works):hover .pc-bar-panel {
+  background-color: #dedede;
+}
+
+/* 축소된 바 텍스트: 바 중앙에 정렬되고 폭에 맞춰 튀어나오지 않게 */
+.pc-screen.expanded-profile .pc-bar:not(.pc-bar-profile) .pc-bar-title,
+.pc-screen.expanded-archive .pc-bar:not(.pc-bar-archive) .pc-bar-title,
+.pc-screen.expanded-personal .pc-bar:not(.pc-bar-personal) .pc-bar-title,
+.pc-screen.expanded-works .pc-bar:not(.pc-bar-works) .pc-bar-title {
+  width: 100%;
+  left: 0;
+  transform: none;
+  text-align: center;
+  font-size: 22px;
+  line-height: 1.25;
+  letter-spacing: 0;
+  overflow: hidden;
+}
+
+.pc-screen.expanded-profile .pc-bar:not(.pc-bar-profile) .pc-bar-title .title-normal,
+.pc-screen.expanded-archive .pc-bar:not(.pc-bar-archive) .pc-bar-title .title-normal,
+.pc-screen.expanded-personal .pc-bar:not(.pc-bar-personal) .pc-bar-title .title-normal,
+.pc-screen.expanded-works .pc-bar:not(.pc-bar-works) .pc-bar-title .title-normal {
+  display: none;
+}
+
+.pc-screen.expanded-profile .pc-bar:not(.pc-bar-profile) .pc-bar-title .title-shrunken,
+.pc-screen.expanded-archive .pc-bar:not(.pc-bar-archive) .pc-bar-title .title-shrunken,
+.pc-screen.expanded-personal .pc-bar:not(.pc-bar-personal) .pc-bar-title .title-shrunken,
+.pc-screen.expanded-works .pc-bar:not(.pc-bar-works) .pc-bar-title .title-shrunken {
+  display: block;
+}
+
+/* 확장된 PROFILE 상세 내용 */
+.pc-profile-expanded-inner {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease 0.25s;
+}
+
+.pc-profile-expanded-inner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.pc-screen.expanded-profile .pc-profile-expanded-inner {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ==========================================================================
+   PC ARCHIVE 확장 인터랙션 (PC_archive_사진 참고창.png 기준)
+   ========================================================================== */
+.pc-screen.expanded-archive .pc-bar-panel {
+  transform: none !important;
+}
+
+/* 1. 좌측 PROFILE 바: 2.454%로 축소 */
+.pc-screen.expanded-archive .pc-bar-profile {
+  left: 2.731%;
+  width: 2.454%;
+  cursor: pointer;
+}
+
+/* 2. ARCHIVE 바: 82.239%로 확장 */
+.pc-screen.expanded-archive .pc-bar-archive {
+  left: 5.880%;
+  width: 82.239%;
+  z-index: 5;
+  cursor: default;
+}
+
+.pc-screen.expanded-archive .pc-bar-archive .pc-bar-title {
+  opacity: 0;
+}
+
+/* 3. 우측 PERSONAL STATEMENT, WORKS 바: 2.454%로 축소 */
+.pc-screen.expanded-archive .pc-bar-personal {
+  left: 88.819%;
+  width: 2.454%;
+  cursor: pointer;
+}
+.pc-screen.expanded-archive .pc-bar-works {
+  left: 91.967%;
+  width: 2.454%;
+  cursor: pointer;
+}
+
+/* 확장된 ARCHIVE 내부 컨테이너 */
+.pc-archive-expanded-inner {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease 0.25s;
+}
+
+.pc-screen.expanded-archive .pc-archive-expanded-inner {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* 아카이브 그리드 화면 & 상세 화면 공통 */
+.pc-archive-grid-view,
+.pc-archive-detail-view {
+  position: absolute;
+  inset: 0;
+}
+
+.pc-archive-grid-view.hidden,
+.pc-archive-detail-view.hidden {
+  display: none !important;
+}
+
+.pc-archive-bg-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+/* 아카이브 10개 버튼 래퍼 (PC_archive_빈화면 기준: w 88.917%, h 58.171%, left 5.541%, top 25.618%) */
+.pc-archive-buttons-wrap {
+  position: absolute;
+  left: 5.541%;
+  top: 25.618%;
+  width: 88.917%;
+  height: 58.171%;
+  z-index: 2;
+}
+
+.pc-archive-buttons-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: 1fr 1fr;
+  row-gap: 17.692%;  /* (775 - 542) / 1317 */
+  column-gap: 2.802%; /* 118 / 4212 */
+}
+
+.pc-archive-item-btn {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: 0;
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.2s ease;
+}
+
+.pc-archive-item-btn img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+/* 마우스 호버 시 모바일 버전과 동일하게 투명도 50% 효과만 적용 */
+.pc-archive-item-btn:hover,
+.pc-archive-item-btn:focus-visible {
+  opacity: 0.5;
+}
+
+/* 아카이브 상세 화면 (좌측 텍스트) */
+.pc-archive-detail-left {
+  position: absolute;
+  left: 30px;
+  top: 43px;
+  z-index: 10;
+  pointer-events: none;
+  text-align: left;
+}
+
+.pc-archive-detail-title {
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 1.15;
+  color: var(--brand-blue);
+  letter-spacing: -0.5px;
+}
+
+.pc-archive-detail-subtext {
+  margin-top: 36px;
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 32px;
+  color: var(--brand-blue);
+  letter-spacing: -0.5px;
+}
+
+/* ==========================================================================
+   PC PERSONAL STATEMENT 확장 인터랙션 (pc_persornal_참고.png 기준)
+   ========================================================================== */
+.pc-screen.expanded-personal .pc-bar-panel {
+  transform: none !important;
+}
+
+/* 1. 좌측 PROFILE, ARCHIVE 바: 2.454%로 축소 */
+.pc-screen.expanded-personal .pc-bar-profile {
+  left: 2.731%;
+  width: 2.454%;
+  cursor: pointer;
+}
+.pc-screen.expanded-personal .pc-bar-archive {
+  left: 5.880%;
+  width: 2.454%;
+  cursor: pointer;
+}
+
+/* 2. PERSONAL STATEMENT 바: 82.239%로 확장 */
+.pc-screen.expanded-personal .pc-bar-personal {
+  left: 9.028%;
+  width: 82.239%;
+  z-index: 5;
+  cursor: default;
+}
+
+.pc-screen.expanded-personal .pc-bar-personal .pc-bar-title {
+  opacity: 0;
+}
+
+/* 3. 우측 WORKS 바: 2.454%로 축소 */
+.pc-screen.expanded-personal .pc-bar-works {
+  left: 91.967%;
+  width: 2.454%;
+  cursor: pointer;
+}
+
+/* 확장된 PERSONAL STATEMENT 내부 컨테이너 */
+.pc-personal-expanded-inner {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease 0.25s;
+}
+
+.pc-screen.expanded-personal .pc-personal-expanded-inner {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.pc-personal-bg-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.pc-personal-buttons-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pc-personal-item-btn {
+  position: absolute;
+  left: 2.110%;
+  width: 14.768%;
+  height: 9.187%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+  pointer-events: auto;
+  transition: opacity 0.2s ease;
+}
+
+.pc-personal-item-btn.p-btn-1 { top: 27.385%; }
+.pc-personal-item-btn.p-btn-2 { top: 45.406%; }
+.pc-personal-item-btn.p-btn-3 { top: 63.428%; }
+.pc-personal-item-btn.p-btn-4 { top: 81.272%; }
+
+.pc-personal-item-btn img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+/* 호버 시 모바일 및 PC 아카이브와 동일하게 50% 투명도 적용 */
+.pc-personal-item-btn:hover,
+.pc-personal-item-btn:focus-visible {
+  opacity: 0.5;
+}
+
+/* 개인소개서 그리드 화면 & 상세 화면 공통 */
+.pc-personal-grid-view,
+.pc-personal-detail-view {
+  position: absolute;
+  inset: 0;
+}
+
+.pc-personal-grid-view.hidden,
+.pc-personal-detail-view.hidden {
+  display: none !important;
+}
+
+.pc-personal-detail-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ==========================================================================
+   PC WORKS 확장 인터랙션 (pc_works_참고.png 기준)
+   ========================================================================== */
+.pc-screen.expanded-works .pc-bar-panel {
+  transform: none !important;
+}
+
+/* 1. 좌측 PROFILE, ARCHIVE, PERSONAL STATEMENT 바: 2.454%로 축소 */
+.pc-screen.expanded-works .pc-bar-profile {
+  left: 2.731%;
+  width: 2.454%;
+  cursor: pointer;
+}
+.pc-screen.expanded-works .pc-bar-archive {
+  left: 5.880%;
+  width: 2.454%;
+  cursor: pointer;
+}
+.pc-screen.expanded-works .pc-bar-personal {
+  left: 9.028%;
+  width: 2.454%;
+  cursor: pointer;
+}
+
+/* 2. WORKS 바: 82.239%로 확장 */
+.pc-screen.expanded-works .pc-bar-works {
+  left: 12.176%;
+  width: 82.239%;
+  z-index: 5;
+  cursor: default;
+}
+
+.pc-screen.expanded-works .pc-bar-works .pc-bar-title {
+  opacity: 0;
+}
+
+/* 확장된 WORKS 내부 컨테이너 */
+.pc-works-expanded-inner {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease 0.25s;
+}
+
+.pc-screen.expanded-works .pc-works-expanded-inner {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.pc-works-grid-view {
+  position: absolute;
+  inset: 0;
+}
+
+.pc-works-bg-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+/* WORKS 7개 버튼 래퍼 (첨부된 새 배치 이미지 기준: left 12.793%, top 34.105%, width 73.242%, height 40.842%) */
+.pc-works-buttons-wrap {
+  position: absolute;
+  left: 12.793%;  /* 131 / 1024 */
+  top: 34.105%;   /* 162 / 475 */
+  width: 73.242%; /* 750 / 1024 */
+  height: 40.842%;/* 194 / 475 */
+  z-index: 2;
+}
+
+.pc-works-buttons-grid {
+  position: absolute;
+  inset: 0;
+}
+
+.pc-works-item-btn {
+  position: absolute;
+  width: 21.067%;   /* 158 / 750 */
+  height: 39.691%;  /* 77 / 194 */
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* 1열: Works 1, 2, 3, Civic (LUCKY CLOVER) */
+.pc-works-item-btn.w-btn-1 { left: 0%; top: 1.031%; }
+.pc-works-item-btn.w-btn-2 { left: 26.933%; top: 1.031%; }
+.pc-works-item-btn.w-btn-3 { left: 53.867%; top: 1.031%; }
+.pc-works-item-btn.w-btn-civic { left: 78.933%; top: 0%; }
+
+/* 2열: Works 4, 5, 6 */
+.pc-works-item-btn.w-btn-4 { left: 0%; top: 60.309%; }
+.pc-works-item-btn.w-btn-5 { left: 26.933%; top: 60.309%; }
+.pc-works-item-btn.w-btn-6 { left: 53.867%; top: 60.309%; }
+
+.pc-works-item-btn img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.pc-works-item-btn .btn-img-blue {
+  opacity: 1;
+  z-index: 1;
+}
+
+.pc-works-item-btn .btn-img-white {
+  opacity: 0;
+  z-index: 2;
+}
+
+/* 호버 시 모바일 버전과 동일하게 흰색 버튼 모습으로 전환 */
+.pc-works-item-btn:hover .btn-img-blue,
+.pc-works-item-btn:focus-visible .btn-img-blue {
+  opacity: 0;
+}
+
+.pc-works-item-btn:hover .btn-img-white,
+.pc-works-item-btn:focus-visible .btn-img-white {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   PC Archive 상단 네비게이션 버튼 (PC_home,뒤로가기_botton.png)
+   - PC_archive_사진 참고창.png 기준: top 5.273%, left 2.708%, width 94.722%, height 2.954%
+   ========================================================================== */
+.pc-archive-top-nav {
+  position: absolute;
+  top: 5.273%;
+  left: 2.708%;
+  width: 94.722%;
+  height: 2.954%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 20;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.pc-screen.archive-detail-open .pc-archive-top-nav {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.pc-nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.2s ease;
+}
+
+.pc-btn-home {
+  aspect-ratio: 160 / 121;
+}
+
+.pc-btn-back {
+  aspect-ratio: 166 / 121;
+}
+
+.pc-nav-btn img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+/* 마우스 호버 시 모바일 버전과 동일하게 50% 투명도 적용 */
+.pc-nav-btn:hover,
+.pc-nav-btn:focus-visible {
+  opacity: 0.5;
+}
+
+/* 닫기 (X) 버튼 공통 (x botton.png)
+   우측상단 모서리를 고정점으로 두고, 좌측 PROJECTS 제목 텍스트의 밑선에 맞춰 크기 축소 */
+.pc-profile-close-btn {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 10;
+  transform-origin: top right;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.pc-profile-close-btn img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.pc-profile-close-btn:hover {
+  opacity: 0.6;
+  transform: scale(1.08);
+}
+
+/* ==========================================================================
+   PC WORKS 상세 화면 (pc_works_sample.png 기준)
+   ========================================================================== */
+.pc-works-detail-view {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+}
+
+.pc-works-bar-nav-profile,
+.pc-works-bar-nav-archive,
+.pc-works-bar-nav-personal {
+  position: absolute;
+  top: 25.488%;
+  height: 55.273%;
+  width: 2.454%;
+  cursor: pointer;
+  z-index: 20;
+}
+.pc-works-bar-nav-profile { left: 2.731%; }
+.pc-works-bar-nav-archive { left: 5.880%; }
+.pc-works-bar-nav-personal { left: 9.028%; }
+
+.pc-works-grid-view.hidden,
+.pc-works-detail-view.hidden {
+  display: none !important;
+}
+
+.pc-works-detail-bg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* 전체보기 버튼 (pc_전체보기_botton.png)
+   pc_works_sample.png 기준: 회색 직사각형 우하단 마진과 비율 일치
+   left 93.490%, top 72.290%, width 1.788%, height 3.491% */
+.pc-works-detail-btn-all {
+  position: absolute;
+  left: 93.490%;
+  top: 72.290%;
+  width: 1.788%;
+  height: 3.491%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  z-index: 20;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.pc-works-detail-btn-all:hover,
+.pc-works-detail-btn-all:focus-visible {
+  opacity: 0.6;
+  transform: scale(1.06);
+}
+
+.pc-works-detail-btn-all img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* 외부 링크 버튼들 (botton_게임접속링크.png, botton_확장 프로그램..., botton_퀴즈 게임...) */
+.pc-works-link-btn {
+  position: absolute;
+  display: none;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  z-index: 20;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.pc-works-link-btn.active {
+  display: block;
+}
+
+.pc-works-link-btn:hover,
+.pc-works-link-btn:focus-visible {
+  opacity: 0.7;
+  transform: scale(1.03);
+}
+
+.pc-works-link-btn img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* 게임 접속 링크 (Works 1) */
+#pc-link-game {
+  left: 13.906%;
+  top: 80.615%;
+  width: 8.698%;
+  height: 2.246%;
+}
+
+/* 확장 프로그램 다운로드 링크 (Works 2) */
+#pc-link-ext {
+  left: 13.906%;
+  top: 80.85%;
+  width: 13.819%;
+  height: 1.831%;
+}
+
+/* 퀴즈 게임 접속 링크 (Works 2) */
+#pc-link-quiz {
+  left: 29.5%;
+  top: 80.85%;
+  width: 9.497%;
+  height: 1.831%;
+}
+
+/* WORKS 상세 닫기 버튼 */
+.pc-works-detail-close-btn {
+  z-index: 25;
+}
+
+/* PC WORKS 목업 썸네일 내부 Click 링크 영역 */
+.pc-works-mockup-links-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.pc-click-link-btn {
+  position: absolute;
+  pointer-events: auto;
+  cursor: pointer;
+  display: none;
+  border-radius: 4px;
+}
+
+.pc-click-link-btn.active {
+  display: block;
+}
+
+.pc-click-link-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  outline: 2px dashed rgba(255, 255, 255, 0.6);
+}
+
+/* PC WORKS 가로 전체보기 뷰어 내부 첫화면 Click 링크 오버레이 */
+.pc-landscape-links-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* ==========================================================================
+   PC WORKS 가로 전체보기 뷰어 (PC_WORKS_전체보기_sample.png 기준)
+   ========================================================================== */
+.pc-works-landscape-viewer {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+}
+
+.pc-works-landscape-viewer.hidden {
+  display: none !important;
+}
+
+.pc-landscape-top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10.449%; /* 107px in 1440x1024, 428px in 5760x4096 */
+  background: #36a7f2;
+  z-index: 2;
+}
+
+.pc-landscape-counter {
+  position: absolute;
+  left: 2.448%;   /* 141px / 5760px = 2.448% (35.25px) */
+  top: 55.96%;    /* center y: 239.5px / 428px = 55.96% (59.88px) */
+  transform: translateY(-50%);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #000000;
+  line-height: 1;
+  letter-spacing: -0.5px;
+  user-select: none;
+}
+
+.pc-landscape-close-btn {
+  position: absolute;
+  left: 95.069%;  /* 5476px / 5760px = 95.069% (1369px) */
+  top: 55.14%;    /* center y: 236px / 428px = 55.14% (59px) */
+  transform: translateY(-50%);
+  width: 1.806%;  /* 104px / 5760px = 1.806% (26px) */
+  height: 24.53%; /* 105px / 428px = 24.53% (26px) */
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.pc-landscape-close-btn:hover {
+  opacity: 0.6;
+  transform: translateY(-50%) scale(1.08);
+}
+
+.pc-landscape-close-btn img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.pc-landscape-media-wrap {
+  position: absolute;
+  top: 10.449%;
+  bottom: 10.449%;
+  left: 0;
+  right: 0;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pc-landscape-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.pc-landscape-bottom-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 10.449%; /* 107px in 1440x1024, 428px in 5760x4096 */
+  background: #36a7f2;
+  z-index: 2;
+}
+
+.pc-landscape-nav-btn {
+  position: absolute;
+  top: 50.23%;    /* center y: 215px / 428px = 50.23% (53.75px) */
+  transform: translateY(-50%);
+  width: 1.007%;  /* 58px / 5760px = 1.007% (14.5px) */
+  height: 23.36%; /* 100px / 428px = 23.36% (25px) */
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.pc-landscape-nav-btn:hover {
+  opacity: 0.6;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.pc-landscape-nav-btn img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.pc-landscape-prev-btn {
+  left: 3.021%;   /* 174px / 5760px = 3.021% (43.5px) */
+}
+
+.pc-landscape-next-btn {
+  left: 96.059%;  /* 5533px / 5760px = 96.059% (1383.25px) */
+}
+
+/* ==========================================================================
+   모바일 기기 접속 시 컨트롤 바
+   ========================================================================== */
+@media (max-width: 768px) {
+  :root {
+    --bar-h: 46px;
+  }
+
+  .viewport-controller {
+    padding: 0 10px;
+  }
+}
+
+/* ==========================================================================
+   졸업전시 아카이브 사진 더미 인터랙션 (Mobile & PC)
+   - 14개 사진이 회색 카드 내에 자연스럽게 흩뿌려짐
+   - 마우스 / 터치 드래그로 실제 손으로 사진 더미를 휘젓듯 밀려나는 유체적 물리 효과
+   ========================================================================== */
+.archive-photo-scatter-area {
+  position: absolute;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.m-archive-scatter {
+  left: 0;
+  right: 0;
+  top: 13.415%;
+  height: 74.485%;
+  z-index: 5;
+}
+
+.pc-archive-scatter {
+  left: 200px;
+  right: 35px;
+  top: 25px;
+  bottom: 25px;
+  z-index: 5;
+}
+
+.pc-archive-scatter.hidden {
+  display: none !important;
+}
+
+.photo-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16), 0 1px 3px rgba(0, 0, 0, 0.08);
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  will-change: transform;
+  transform-origin: center center;
+  transition: box-shadow 0.2s ease;
+}
+
+.photo-card:hover {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22), 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.photo-card.is-dragging {
+  cursor: grabbing;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.3), 0 4px 10px rgba(0, 0, 0, 0.18);
+  transition: none;
+}
+
+.photo-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* PC 버전 카드 크기 & 폴라로이드 패딩 */
+.pc-archive-scatter .photo-card {
+  width: 165px;
+  padding: 6px 6px 14px 6px;
+}
+
+/* 모바일 버전 카드 크기 & 폴라로이드 패딩 */
+.m-archive-scatter .photo-card {
+  width: 112px;
+  padding: 4px 4px 10px 4px;
+}
+
