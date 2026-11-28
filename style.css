@@ -1079,6 +1079,19 @@ a {
   transform: none !important;
 }
 
+/* PC 바 닫힐 때(closing-reset) 부드럽게 축소되는 트랜지션을 제거하고 즉시(바로) 닫힘 */
+.pc-screen.closing-reset .pc-bar,
+.pc-screen.closing-reset .pc-bar-panel,
+.pc-screen.closing-reset .pc-bar-title,
+.pc-screen.closing-reset .pc-bar-title .title-normal,
+.pc-screen.closing-reset .pc-bar-title .title-shrunken,
+.pc-screen.closing-reset .pc-profile-expanded-inner,
+.pc-screen.closing-reset .pc-archive-expanded-inner,
+.pc-screen.closing-reset .pc-personal-expanded-inner,
+.pc-screen.closing-reset .pc-works-expanded-inner {
+  transition: none !important;
+}
+
 /* ==========================================================================
    PC PROFILE 확장 인터랙션 (pc_profile_참고.png 기준)
    ========================================================================== */
@@ -1297,14 +1310,18 @@ a {
   opacity: 0.5;
 }
 
-/* 아카이브 상세 화면 (좌측 텍스트) */
+/* 아카이브 상세 화면 (좌측 텍스트) - 사진보다 높은 상위 레이어에 위치 */
 .pc-archive-detail-left {
   position: absolute;
   left: 30px;
   top: 43px;
-  z-index: 10;
+  z-index: 20;
   pointer-events: none;
   text-align: left;
+}
+
+.pc-archive-detail-close-btn {
+  z-index: 30;
 }
 
 .pc-archive-detail-title {
@@ -2003,10 +2020,8 @@ a {
 }
 
 .pc-archive-scatter {
-  left: 200px;
-  right: 35px;
-  top: 25px;
-  bottom: 25px;
+  position: absolute;
+  inset: 0;
   z-index: 5;
 }
 

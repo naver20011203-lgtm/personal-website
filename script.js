@@ -227,7 +227,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const w = el.offsetWidth || (this.isMobile ? 112 : 165);
         const h = el.offsetHeight || Math.round(w * 1.33);
 
-        const padX = this.isMobile ? 10 : 20;
+        const padX = this.isMobile ? 10 : 15;
         const padY = this.isMobile ? 10 : 15;
         const maxX = Math.max(padX, contW - w - padX);
         const maxY = Math.max(padY, contH - h - padY);
@@ -399,7 +399,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const contW = this.container.clientWidth;
         const contH = this.container.clientHeight;
         let isMoving = false;
-        const pad = this.isMobile ? 6 : 14;
+        const pad = 0;
 
         for (const card of this.cards) {
           if (card === this.draggedCard) continue;
@@ -468,6 +468,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let pcSigongsaPile = null;
   let pcSocialPile = null;
   let pcTaiwanPile = null;
+  let pcIcyPile = null;
   let mGradPile = null;
   let mAtPile = null;
   let mOpenSkyPile = null;
@@ -476,6 +477,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let mSigongsaPile = null;
   let mSocialPile = null;
   let mTaiwanPile = null;
+  let mIcyPile = null;
 
   function initPhotoScatter(mode, itemIndex = 9) {
     if (mode === 'pc') {
@@ -569,6 +571,19 @@ document.addEventListener('DOMContentLoaded', () => {
           });
         } else {
           pcTaiwanPile.reset();
+        }
+      } else if (itemIndex === 8) {
+        const cont = document.getElementById('pc-archive-icye-scatter');
+        if (!cont) return;
+        if (!pcIcyPile) {
+          pcIcyPile = new PhotoScatterPile(cont, {
+            photoCount: 15,
+            pathPrefix: 'assets/archive_icye/photo_',
+            altPrefix: 'ICYE 영국 해외봉사 사진',
+            isMobile: false
+          });
+        } else {
+          pcIcyPile.reset();
         }
       } else if (itemIndex === 9) {
         const cont = document.getElementById('pc-archive-scatter');
@@ -676,6 +691,19 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
           mTaiwanPile.reset();
         }
+      } else if (itemIndex === 8) {
+        const cont = document.getElementById('m-archive-icye-scatter');
+        if (!cont) return;
+        if (!mIcyPile) {
+          mIcyPile = new PhotoScatterPile(cont, {
+            photoCount: 15,
+            pathPrefix: 'assets/archive_icye/photo_',
+            altPrefix: 'ICYE 영국 해외봉사 사진',
+            isMobile: true
+          });
+        } else {
+          mIcyPile.reset();
+        }
       } else if (itemIndex === 9) {
         const cont = document.getElementById('m-archive-scatter');
         if (!cont) return;
@@ -740,6 +768,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (id === 'archive-7') {
       setTimeout(() => initPhotoScatter('mobile', 7), 50);
     }
+    if (id === 'archive-8') {
+      setTimeout(() => initPhotoScatter('mobile', 8), 50);
+    }
   }
   window.showPage = showPage;
 
@@ -751,16 +782,6 @@ document.addEventListener('DOMContentLoaded', () => {
       showPage(HOME_PAGE, false);
     }
   }
-
-  const initialPage = urlParams.get('page');
-  if (initialPage) {
-    showPage(initialPage, false);
-  } else {
-    history.replaceState({ page: HOME_PAGE, depth: 0 }, '', location.pathname + location.search);
-  }
-  window.addEventListener('popstate', (e) => {
-    showPage((e.state && e.state.page) || HOME_PAGE, false);
-  });
 
   // 더보기 버튼 → 각 섹션 첫 화면
   const MORE_TARGETS = {
@@ -909,6 +930,23 @@ document.addEventListener('DOMContentLoaded', () => {
         showPage(lastWorksPage || 'works');
       }
     });
+  });
+
+  const initialPage = urlParams.get('page');
+  if (initialPage) {
+    if (initialPage === 'works-landscape') {
+      const workParam = urlParams.get('work') || 'works-1';
+      activeLandscapePages = LANDSCAPE_PORTFOLIO_PAGES[workParam] || LANDSCAPE_PORTFOLIO_PAGES.default;
+      const pParam = parseInt(urlParams.get('p') || '1', 10);
+      currentLandscapeIndex = Math.max(0, Math.min(pParam - 1, activeLandscapePages.length - 1));
+      updateLandscapeView();
+    }
+    showPage(initialPage, false);
+  } else {
+    history.replaceState({ page: HOME_PAGE, depth: 0 }, '', location.pathname + location.search);
+  }
+  window.addEventListener('popstate', (e) => {
+    showPage((e.state && e.state.page) || HOME_PAGE, false);
   });
 
   // ARCHIVE 10개 버튼 → 각 ARCHIVE 상세 화면 (archive-1 ~ archive-10)
@@ -1099,82 +1137,122 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const pcScatter = document.getElementById('pc-archive-scatter');
     const pcAtScatter = document.getElementById('pc-archive-at-scatter');
+    const pcOpenSkyScatter = document.getElementById('pc-archive-opensky-scatter');
     const pcPublishingScatter = document.getElementById('pc-archive-publishing-scatter');
     const pcKoreanScatter = document.getElementById('pc-archive-korean-scatter');
     const pcSigongsaScatter = document.getElementById('pc-archive-sigongsa-scatter');
     const pcSocialScatter = document.getElementById('pc-archive-social-scatter');
     const pcTaiwanScatter = document.getElementById('pc-archive-taiwan-scatter');
+    const pcIcyScatter = document.getElementById('pc-archive-icye-scatter');
     if (itemIndex === 1) {
       if (pcAtScatter) pcAtScatter.classList.remove('hidden');
       if (pcScatter) pcScatter.classList.add('hidden');
+      if (pcOpenSkyScatter) pcOpenSkyScatter.classList.add('hidden');
       if (pcPublishingScatter) pcPublishingScatter.classList.add('hidden');
       if (pcKoreanScatter) pcKoreanScatter.classList.add('hidden');
       if (pcSigongsaScatter) pcSigongsaScatter.classList.add('hidden');
       if (pcSocialScatter) pcSocialScatter.classList.add('hidden');
       if (pcTaiwanScatter) pcTaiwanScatter.classList.add('hidden');
+      if (pcIcyScatter) pcIcyScatter.classList.add('hidden');
       setTimeout(() => initPhotoScatter('pc', 1), 50);
-    } else if (itemIndex === 3) {
-      if (pcPublishingScatter) pcPublishingScatter.classList.remove('hidden');
+    } else if (itemIndex === 2) {
+      if (pcOpenSkyScatter) pcOpenSkyScatter.classList.remove('hidden');
       if (pcScatter) pcScatter.classList.add('hidden');
       if (pcAtScatter) pcAtScatter.classList.add('hidden');
+      if (pcPublishingScatter) pcPublishingScatter.classList.add('hidden');
       if (pcKoreanScatter) pcKoreanScatter.classList.add('hidden');
       if (pcSigongsaScatter) pcSigongsaScatter.classList.add('hidden');
       if (pcSocialScatter) pcSocialScatter.classList.add('hidden');
       if (pcTaiwanScatter) pcTaiwanScatter.classList.add('hidden');
+      if (pcIcyScatter) pcIcyScatter.classList.add('hidden');
+      setTimeout(() => initPhotoScatter('pc', 2), 50);
+    } else if (itemIndex === 3) {
+      if (pcPublishingScatter) pcPublishingScatter.classList.remove('hidden');
+      if (pcScatter) pcScatter.classList.add('hidden');
+      if (pcAtScatter) pcAtScatter.classList.add('hidden');
+      if (pcOpenSkyScatter) pcOpenSkyScatter.classList.add('hidden');
+      if (pcKoreanScatter) pcKoreanScatter.classList.add('hidden');
+      if (pcSigongsaScatter) pcSigongsaScatter.classList.add('hidden');
+      if (pcSocialScatter) pcSocialScatter.classList.add('hidden');
+      if (pcTaiwanScatter) pcTaiwanScatter.classList.add('hidden');
+      if (pcIcyScatter) pcIcyScatter.classList.add('hidden');
       setTimeout(() => initPhotoScatter('pc', 3), 50);
     } else if (itemIndex === 4) {
       if (pcKoreanScatter) pcKoreanScatter.classList.remove('hidden');
       if (pcScatter) pcScatter.classList.add('hidden');
       if (pcAtScatter) pcAtScatter.classList.add('hidden');
+      if (pcOpenSkyScatter) pcOpenSkyScatter.classList.add('hidden');
       if (pcPublishingScatter) pcPublishingScatter.classList.add('hidden');
       if (pcSigongsaScatter) pcSigongsaScatter.classList.add('hidden');
       if (pcSocialScatter) pcSocialScatter.classList.add('hidden');
       if (pcTaiwanScatter) pcTaiwanScatter.classList.add('hidden');
+      if (pcIcyScatter) pcIcyScatter.classList.add('hidden');
       setTimeout(() => initPhotoScatter('pc', 4), 50);
     } else if (itemIndex === 9) {
       if (pcScatter) pcScatter.classList.remove('hidden');
       if (pcAtScatter) pcAtScatter.classList.add('hidden');
+      if (pcOpenSkyScatter) pcOpenSkyScatter.classList.add('hidden');
       if (pcPublishingScatter) pcPublishingScatter.classList.add('hidden');
       if (pcKoreanScatter) pcKoreanScatter.classList.add('hidden');
       if (pcSigongsaScatter) pcSigongsaScatter.classList.add('hidden');
       if (pcSocialScatter) pcSocialScatter.classList.add('hidden');
       if (pcTaiwanScatter) pcTaiwanScatter.classList.add('hidden');
+      if (pcIcyScatter) pcIcyScatter.classList.add('hidden');
       setTimeout(() => initPhotoScatter('pc', 9), 50);
     } else if (itemIndex === 5) {
       if (pcSigongsaScatter) pcSigongsaScatter.classList.remove('hidden');
       if (pcScatter) pcScatter.classList.add('hidden');
       if (pcAtScatter) pcAtScatter.classList.add('hidden');
+      if (pcOpenSkyScatter) pcOpenSkyScatter.classList.add('hidden');
       if (pcPublishingScatter) pcPublishingScatter.classList.add('hidden');
       if (pcKoreanScatter) pcKoreanScatter.classList.add('hidden');
       if (pcSocialScatter) pcSocialScatter.classList.add('hidden');
       if (pcTaiwanScatter) pcTaiwanScatter.classList.add('hidden');
+      if (pcIcyScatter) pcIcyScatter.classList.add('hidden');
       setTimeout(() => initPhotoScatter('pc', 5), 50);
     } else if (itemIndex === 6) {
       if (pcSocialScatter) pcSocialScatter.classList.remove('hidden');
       if (pcScatter) pcScatter.classList.add('hidden');
       if (pcAtScatter) pcAtScatter.classList.add('hidden');
+      if (pcOpenSkyScatter) pcOpenSkyScatter.classList.add('hidden');
       if (pcPublishingScatter) pcPublishingScatter.classList.add('hidden');
       if (pcKoreanScatter) pcKoreanScatter.classList.add('hidden');
       if (pcSigongsaScatter) pcSigongsaScatter.classList.add('hidden');
       if (pcTaiwanScatter) pcTaiwanScatter.classList.add('hidden');
+      if (pcIcyScatter) pcIcyScatter.classList.add('hidden');
       setTimeout(() => initPhotoScatter('pc', 6), 50);
     } else if (itemIndex === 7) {
       if (pcTaiwanScatter) pcTaiwanScatter.classList.remove('hidden');
       if (pcScatter) pcScatter.classList.add('hidden');
       if (pcAtScatter) pcAtScatter.classList.add('hidden');
+      if (pcOpenSkyScatter) pcOpenSkyScatter.classList.add('hidden');
       if (pcPublishingScatter) pcPublishingScatter.classList.add('hidden');
       if (pcKoreanScatter) pcKoreanScatter.classList.add('hidden');
       if (pcSigongsaScatter) pcSigongsaScatter.classList.add('hidden');
       if (pcSocialScatter) pcSocialScatter.classList.add('hidden');
+      if (pcIcyScatter) pcIcyScatter.classList.add('hidden');
       setTimeout(() => initPhotoScatter('pc', 7), 50);
-    } else {
+    } else if (itemIndex === 8) {
+      if (pcIcyScatter) pcIcyScatter.classList.remove('hidden');
       if (pcScatter) pcScatter.classList.add('hidden');
       if (pcAtScatter) pcAtScatter.classList.add('hidden');
+      if (pcOpenSkyScatter) pcOpenSkyScatter.classList.add('hidden');
       if (pcPublishingScatter) pcPublishingScatter.classList.add('hidden');
       if (pcKoreanScatter) pcKoreanScatter.classList.add('hidden');
       if (pcSigongsaScatter) pcSigongsaScatter.classList.add('hidden');
       if (pcSocialScatter) pcSocialScatter.classList.add('hidden');
       if (pcTaiwanScatter) pcTaiwanScatter.classList.add('hidden');
+      setTimeout(() => initPhotoScatter('pc', 8), 50);
+    } else {
+      if (pcScatter) pcScatter.classList.add('hidden');
+      if (pcAtScatter) pcAtScatter.classList.add('hidden');
+      if (pcOpenSkyScatter) pcOpenSkyScatter.classList.add('hidden');
+      if (pcPublishingScatter) pcPublishingScatter.classList.add('hidden');
+      if (pcKoreanScatter) pcKoreanScatter.classList.add('hidden');
+      if (pcSigongsaScatter) pcSigongsaScatter.classList.add('hidden');
+      if (pcSocialScatter) pcSocialScatter.classList.add('hidden');
+      if (pcTaiwanScatter) pcTaiwanScatter.classList.add('hidden');
+      if (pcIcyScatter) pcIcyScatter.classList.add('hidden');
     }
   }
 
@@ -1191,18 +1269,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const pcScatter = document.getElementById('pc-archive-scatter');
     const pcAtScatter = document.getElementById('pc-archive-at-scatter');
+    const pcOpenSkyScatter = document.getElementById('pc-archive-opensky-scatter');
     const pcPublishingScatter = document.getElementById('pc-archive-publishing-scatter');
     const pcKoreanScatter = document.getElementById('pc-archive-korean-scatter');
     const pcSigongsaScatter = document.getElementById('pc-archive-sigongsa-scatter');
     const pcSocialScatter = document.getElementById('pc-archive-social-scatter');
     const pcTaiwanScatter = document.getElementById('pc-archive-taiwan-scatter');
+    const pcIcyScatter = document.getElementById('pc-archive-icye-scatter');
     if (pcScatter) pcScatter.classList.add('hidden');
     if (pcAtScatter) pcAtScatter.classList.add('hidden');
+    if (pcOpenSkyScatter) pcOpenSkyScatter.classList.add('hidden');
     if (pcPublishingScatter) pcPublishingScatter.classList.add('hidden');
     if (pcKoreanScatter) pcKoreanScatter.classList.add('hidden');
     if (pcSigongsaScatter) pcSigongsaScatter.classList.add('hidden');
     if (pcSocialScatter) pcSocialScatter.classList.add('hidden');
     if (pcTaiwanScatter) pcTaiwanScatter.classList.add('hidden');
+    if (pcIcyScatter) pcIcyScatter.classList.add('hidden');
   }
 
   function expandProfile() {
@@ -1227,7 +1309,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (pcBarProfile) {
       pcBarProfile.addEventListener('mouseleave', resetHandler, { once: true });
     }
-    setTimeout(resetHandler, 750);
+    setTimeout(resetHandler, 200);
   }
 
   function expandArchive() {
@@ -1255,7 +1337,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (pcBarArchive) {
       pcBarArchive.addEventListener('mouseleave', resetHandler, { once: true });
     }
-    setTimeout(resetHandler, 750);
+    setTimeout(resetHandler, 200);
   }
 
   function openPersonalDetail(itemIndex) {
@@ -1305,7 +1387,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (pcBarPersonal) {
       pcBarPersonal.addEventListener('mouseleave', resetHandler, { once: true });
     }
-    setTimeout(resetHandler, 750);
+    setTimeout(resetHandler, 200);
   }
 
   function expandWorks() {
@@ -1334,7 +1416,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (pcBarWorks) {
       pcBarWorks.addEventListener('mouseleave', resetHandler, { once: true });
     }
-    setTimeout(resetHandler, 750);
+    setTimeout(resetHandler, 200);
   }
 
   // WORKS Detail & Landscape Viewer
@@ -1430,7 +1512,8 @@ document.addEventListener('DOMContentLoaded', () => {
   function openPcLandscapeViewer(workId) {
     activePcWorksId = String(workId);
     pcLandscapePages = PC_LANDSCAPE_PAGES[activePcWorksId] || PC_LANDSCAPE_PAGES[`works-${workId}`] || PC_LANDSCAPE_PAGES['1'];
-    pcLandscapeIndex = 0;
+    const pParam = parseInt(urlParams.get('p') || '1', 10);
+    pcLandscapeIndex = Math.max(0, Math.min(pParam - 1, pcLandscapePages.length - 1));
     updatePcLandscapeView();
     if (pcLandscapeViewer) {
       pcLandscapeViewer.classList.remove('hidden');
