@@ -65,46 +65,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ==========================================================================
   // 화면 크기 조율
-  // - 모바일 기기 + 모바일 보기 / PC + PC 보기 : 화면 전체 사용
-  // - PC + 모바일 보기 : 모바일 비율 화면을 중앙에, 바깥은 블랙
-  // - 모바일 기기 + PC 보기 : PC 비율 화면을 축소해 중앙에, 바깥은 블랙
+  // - 모바일/PC 모두 기기 화면 비율에 맞추어 디자인 원본 비율(1608x3496, 1920x1080)을 유지하며 축소/배치
+  // - 모바일 버전: 상하단 노치, 주소창, 홈 인디케이터에 걸리지 않는 안전 여유공간 내에 화면 전체가 쏙 들어오도록 비율 계산
+  // - 바깥 여유공간은 모바일(#36A7F2)/PC(#000000) 배경색으로 매끄럽게 통일
   // ==========================================================================
   function layout() {
     if (!currentMode || appView.classList.contains('hidden')) return;
 
-    // 전체보기 + 모바일 버전: 내부 스크롤 상자 대신 페이지(문서) 자체가 스크롤되도록 전환
-    // → 모바일 브라우저(iOS Safari 등)가 스크롤 시 하단 주소창/툴바를 자동으로 숨김
-    const docScroll = fullView && currentMode === 'mobile';
-    document.documentElement.classList.toggle('doc-scroll', docScroll);
-    if (docScroll) {
-      canvas.style.width = '';
-      canvas.style.height = '';
-      canvas.style.transform = 'none';
-      canvasBox.style.width = '';
-      canvasBox.style.height = '';
-      return;
-    }
+    // stage의 패딩(상하단 여유공간 및 안전영역)을 제외한 실제 사용 가능한 내부 공간 계산
+    const cs = window.getComputedStyle(stage);
+    const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+    const padY = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+    const availW = Math.max(0, stage.clientWidth - padX);
+    const availH = Math.max(0, stage.clientHeight - padY);
 
-    const stageW = stage.clientWidth;
-    const stageH = stage.clientHeight;
-    const mobileDevice = isMobileDevice();
-    // 전체보기(기본) 상태에서는 모바일 버전이 기기 화면 전체를 채움
-    const isNative = (currentMode === 'mobile' && (mobileDevice || fullView));
-
-    let w, h, scale;
-
-    if (isNative) {
-      w = stageW;
-      h = stageH;
-      scale = 1;
-    } else {
-      const d = DESIGN_SIZE[currentMode];
-      w = d.w;
-      h = d.h;
-      scale = Math.min(stageW / d.w, stageH / d.h);
-      // 모바일 화면은 원래 크기보다 크게 확대하지 않음
-      if (currentMode === 'mobile' && !fullView) scale = Math.min(scale, 1);
-    }
+    const d = DESIGN_SIZE[currentMode];
+    const w = d.w;
+    const h = d.h;
+    const scale = Math.min(availW / w, availH / h);
 
     canvas.style.width = `${w}px`;
     canvas.style.height = `${h}px`;
@@ -843,6 +821,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (id === 'works-7') id = 'works-6';
     if (!document.getElementById(id)) id = HOME_PAGE;
     mPages.forEach(p => p.classList.toggle('active', p.id === id));
+    if (id === HOME_PAGE) resetHomeBars();
     resetMobileScroll();
     if (push) {
       const depth = ((history.state && history.state.depth) || 0) + 1;
@@ -917,6 +896,59 @@ document.addEventListener('DOMContentLoaded', () => {
     const panel = document.querySelector(`.bar-${bar} .m-bar-panel`);
     if (panel) panel.addEventListener('click', () => showPage(page));
   });
+
+  // ==========================================================================
+  // 모바일 홈 화면 바: 터치 기기에서는 손가락 스크롤 양에 따라 열리고 닫힘
+  // - 손가락을 위로 밀면(아래로 스크롤) 열리고, 아래로 내리면(위로 스크롤) 닫힘
+  // - 손을 떼면 그 상태 유지 → 열린 상태에서 더보기 버튼 탭 가능
+  // - 바를 탭하면 열림/닫힘 전환
+  // ==========================================================================
+  const homePage = document.getElementById(HOME_PAGE);
+  const isTouchUI = window.matchMedia('(hover: none), (pointer: coarse)').matches || navigator.maxTouchPoints > 0;
+  if (homePage && isTouchUI) {
+    document.documentElement.classList.add('touch-bars');
+    const OPEN_DISTANCE = 160; // 이 거리(px)만큼 손가락을 움직이면 완전히 열림
+    let lastY = null;
+    let moved = false;
+
+    const getOpen = () => parseFloat(homePage.style.getPropertyValue('--bar-open')) || 0;
+    const setOpen = (v) => homePage.style.setProperty('--bar-open', Math.min(1, Math.max(0, v)).toFixed(3));
+
+    homePage.addEventListener('touchstart', (e) => {
+      lastY = e.touches[0].clientY;
+      moved = false;
+      homePage.classList.add('bars-dragging');
+    }, { passive: true });
+
+    homePage.addEventListener('touchmove', (e) => {
+      if (lastY === null) return;
+      const y = e.touches[0].clientY;
+      const dy = lastY - y;
+      lastY = y;
+      if (Math.abs(dy) > 0.5) moved = true;
+      setOpen(getOpen() + dy / OPEN_DISTANCE);
+    }, { passive: true });
+
+    const endDrag = () => {
+      lastY = null;
+      homePage.classList.remove('bars-dragging');
+    };
+    homePage.addEventListener('touchend', endDrag, { passive: true });
+    homePage.addEventListener('touchcancel', endDrag, { passive: true });
+
+    // 홈 화면을 탭하면 열림/닫힘 전환 (더보기·상단 버튼 탭은 제외)
+    homePage.addEventListener('click', (e) => {
+      if (moved) return;
+      if (e.target.closest('.m-more, button, a')) return;
+      setOpen(getOpen() > 0.5 ? 0 : 1);
+    });
+  }
+
+  // 홈 화면으로 돌아오면 바를 닫힌 상태로 초기화
+  function resetHomeBars() {
+    const home = document.getElementById('m-page-1');
+    if (home) home.style.setProperty('--bar-open', '0');
+  }
 
   // PERSONAL STATEMENT 항목 버튼 → 각 항목의 첫 화면 (statement-N-1)
   document.querySelectorAll('.m-statement-btn').forEach(btn => {

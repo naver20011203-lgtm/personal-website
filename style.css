@@ -278,7 +278,36 @@ a {
 
 /* ==========================================================================
    모바일 보기 버전
+   - 상하단 버튼과 텍스트가 한 화면에 안정적으로 들어오도록 안전영역 및 여유공간 확보
+   - 여유공간은 배경 파란색(#36A7F2)으로 자연스럽게 통일
    ========================================================================== */
+html[data-mode="mobile"],
+body[data-mode="mobile"] {
+  background-color: var(--brand-blue);
+}
+
+[data-mode="mobile"] .app-view {
+  padding: 0;
+  background-color: var(--brand-blue);
+}
+
+[data-mode="mobile"] .stage {
+  padding-top: max(calc(env(safe-area-inset-top, 0px) + 20px), 24px);
+  padding-bottom: max(calc(env(safe-area-inset-bottom, 0px) + 20px), 24px);
+  padding-left: max(calc(env(safe-area-inset-left, 0px) + 12px), 16px);
+  padding-right: max(calc(env(safe-area-inset-right, 0px) + 12px), 16px);
+  box-sizing: border-box;
+  background-color: var(--brand-blue);
+}
+
+[data-mode="mobile"] .canvas-box {
+  background-color: var(--brand-blue);
+}
+
+.canvas[data-mode="mobile"] {
+  background: var(--brand-blue);
+}
+
 .mobile-screen {
   background: var(--brand-blue);
 }
@@ -288,80 +317,13 @@ a {
   flex: 1;
   display: flex;
   flex-direction: column;
-  overflow-y: auto;
-  overflow-x: hidden;
-  -webkit-overflow-scrolling: touch;
+  overflow: hidden;
   scrollbar-width: none;
   background: var(--brand-blue);
 }
 
 .mobile-site-scroll::-webkit-scrollbar {
   display: none;
-}
-
-/* --------------------------------------------------------------------------
-   전체보기 + 모바일 버전: 문서(페이지) 스크롤 모드
-   내부 스크롤 상자를 풀고 페이지 자체가 스크롤되게 하여, 모바일 브라우저가
-   스크롤 시 하단 주소창·툴바를 자동으로 접어 화면 전체로 볼 수 있게 함
-   -------------------------------------------------------------------------- */
-html.doc-scroll {
-  height: auto;
-  min-height: 100%;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior-y: auto;
-  background-color: var(--brand-blue);
-}
-
-html.doc-scroll body {
-  height: auto;
-  min-height: 100%;
-  overflow: visible;
-  overscroll-behavior-y: auto;
-  background-color: var(--brand-blue);
-}
-
-html.doc-scroll .app-view {
-  display: block;
-  height: auto;
-  min-height: 100vh;
-  min-height: 100svh;
-  padding-top: 0;
-  padding-bottom: env(safe-area-inset-bottom);
-  background-color: var(--brand-blue);
-}
-
-html.doc-scroll .stage {
-  display: block;
-  overflow: visible;
-  background: var(--brand-blue);
-}
-
-html.doc-scroll .canvas-box {
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-html.doc-scroll .canvas {
-  position: relative;
-  width: 100%;
-  height: auto;
-  transform: none;
-  background: var(--brand-blue);
-}
-
-html.doc-scroll .screen.mobile-screen {
-  position: relative;
-  inset: auto;
-  overflow: visible;
-}
-
-html.doc-scroll .mobile-site-scroll {
-  flex: none;
-  overflow: visible;
-  min-height: 100vh;
-  min-height: 100lvh; /* 짧은 화면도 세로 중앙 정렬 유지 */
 }
 
 /* 각 모바일 화면(페이지): 이미지를 화면 너비에 맞춤, 한 번에 하나만 표시 */
@@ -436,19 +398,44 @@ html.doc-scroll .mobile-site-scroll {
   -webkit-user-drag: none;
 }
 
-/* 호버 시 회전: 좌측 바 35도, 우측 바 -35도 */
-.bar-profile:hover .m-bar-panel,
-.bar-profile:focus-within .m-bar-panel,
-.bar-statement:hover .m-bar-panel,
-.bar-statement:focus-within .m-bar-panel {
-  transform: rotate(35deg);
+/* 호버 시 회전: 좌측 바 35도, 우측 바 -35도
+   (마우스가 있는 기기에서만 - 터치 기기에서는 탭 후 계속 열려 있는 '끈적한 호버'가 생기므로 제외) */
+@media (hover: hover) and (pointer: fine) {
+  .bar-profile:hover .m-bar-panel,
+  .bar-profile:focus-within .m-bar-panel,
+  .bar-statement:hover .m-bar-panel,
+  .bar-statement:focus-within .m-bar-panel {
+    transform: rotate(35deg);
+  }
+
+  .bar-archive:hover .m-bar-panel,
+  .bar-archive:focus-within .m-bar-panel,
+  .bar-works:hover .m-bar-panel,
+  .bar-works:focus-within .m-bar-panel {
+    transform: rotate(-35deg);
+  }
 }
 
-.bar-archive:hover .m-bar-panel,
-.bar-archive:focus-within .m-bar-panel,
-.bar-works:hover .m-bar-panel,
-.bar-works:focus-within .m-bar-panel {
-  transform: rotate(-35deg);
+/* 터치 기기(아이폰 등): 홈 화면에서 손가락 스크롤 양에 따라 바가 열리고 닫힘
+   --bar-open : 0(닫힘) ~ 1(완전히 열림, 35도) - script.js 에서 손가락 이동에 맞춰 갱신 */
+#m-page-1 {
+  --bar-open: 0;
+  touch-action: none;
+}
+
+html.touch-bars #m-page-1 .bar-profile .m-bar-panel,
+html.touch-bars #m-page-1 .bar-statement .m-bar-panel {
+  transform: rotate(calc(var(--bar-open) * 35deg));
+}
+
+html.touch-bars #m-page-1 .bar-archive .m-bar-panel,
+html.touch-bars #m-page-1 .bar-works .m-bar-panel {
+  transform: rotate(calc(var(--bar-open) * -35deg));
+}
+
+/* 손가락으로 끄는 동안에는 지연 없이 바로 따라오게 */
+html.touch-bars #m-page-1.bars-dragging .m-bar-panel {
+  transition: none;
 }
 
 .bar-profile   { left: 20.460%; top: 13.387%; } /* x 329, y 468 */
