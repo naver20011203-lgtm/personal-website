@@ -497,7 +497,7 @@ html.touch-bars #m-page-1.bars-dragging .m-bar-panel {
 .m-nav-btn::before {
   content: '';
   position: absolute;
-  inset: -12px -5px;
+  inset: -15px -15px;
 }
 
 .m-nav-btn img {
@@ -514,8 +514,10 @@ html.touch-bars #m-page-1.bars-dragging .m-bar-panel {
   opacity: 0.5;
 }
 
-/* 새 PROFILE 카드(오른쪽 끝 1302 → 1290)에 맞춰 12px 왼쪽으로 이동 */
-.m-nav-btn.pos-left  { left: 70.709%; } /* x 1137 / 1608 */
+/* PROFILE 카드(왼쪽 끝 317, 오른쪽 끝 1290)
+   - 좌측 화살표(<): 회색 좌측 끝 (x 358 / 1608)
+   - 우측 화살표(>): 기존대로 우측 끝 (x 1215 / 1608) */
+.m-nav-btn.pos-left  { left: 22.264%; } /* x 358 / 1608 */
 .m-nav-btn.pos-right { left: 75.560%; } /* x 1215 / 1608 */
 
 /* 상단 홈 / 뒤로가기 버튼 */
@@ -996,12 +998,13 @@ html.touch-bars #m-page-1.bars-dragging .m-bar-panel {
 .s-btn-3 { top: 56.064%; } /* y 1960 */
 .s-btn-4 { top: 70.252%; } /* y 2456 */
 
-/* 항목 상세 화면: 이전/다음 버튼을 카드 오른쪽 끝에 맞춰 배치
-   (PROFILE 과 동일 규칙: 이전 = 카드 끝 - 153, 다음 = 카드 끝 - 75) */
-.card-r1287 .m-nav-btn.pos-left  { left: 70.522%; } /* x 1134 (카드 끝 1287) */
-.card-r1287 .m-nav-btn.pos-right { left: 75.373%; } /* x 1212 */
-.card-r1296 .m-nav-btn.pos-left  { left: 71.082%; } /* x 1143 (카드 끝 1296) */
-.card-r1296 .m-nav-btn.pos-right { left: 75.933%; } /* x 1221 */
+/* 항목 상세 화면:
+   - 좌측 화살표(<): 회색 좌측 끝
+   - 우측 화살표(>): 기존대로 우측 끝 */
+.card-r1287 .m-nav-btn.pos-left  { left: 22.512%; } /* x 362 / 1608 */
+.card-r1287 .m-nav-btn.pos-right { left: 75.373%; } /* x 1212 / 1608 */
+.card-r1296 .m-nav-btn.pos-left  { left: 23.072%; } /* x 371 / 1608 */
+.card-r1296 .m-nav-btn.pos-right { left: 75.933%; } /* x 1221 / 1608 */
 
 /* ==========================================================================
    PC 보기 버전
