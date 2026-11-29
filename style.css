@@ -156,6 +156,29 @@ a {
   display: none;
 }
 
+/* 전체보기(기본): 상단 버전 전환 바를 숨기고 기기 화면 전체를 포트폴리오로 사용 */
+.full-view .viewport-controller {
+  display: none;
+}
+
+.full-view,
+.full-view body {
+  height: 100%;
+  overscroll-behavior: none;
+}
+
+.full-view .app-view {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  background-color: var(--letterbox);
+}
+
+.full-view .canvas[data-mode="mobile"],
+.full-view[data-mode="mobile"] .app-view,
+.full-view[data-mode="mobile"] .stage {
+  background: var(--brand-blue);
+}
+
 /* 상단 컨트롤 바 */
 .viewport-controller {
   flex: 0 0 var(--bar-h);
@@ -713,7 +736,6 @@ a {
 }
 .m-mockup-click-link:hover {
   background: rgba(255, 255, 255, 0.2);
-  outline: 2px dashed rgba(255, 255, 255, 0.6);
 }
 
 /* 모바일 가로 전체보기 뷰어 내부 첫화면 Click 링크 오버레이 */
@@ -738,7 +760,6 @@ a {
 
 .m-landscape-click-link:hover {
   background: rgba(255, 255, 255, 0.2);
-  outline: 2px dashed rgba(255, 255, 255, 0.6);
 }
 
 /* ==========================================================================
@@ -1058,11 +1079,11 @@ a {
   display: none;
 }
 
-/* 바 기본 위치 */
-.pc-bar-profile  { left: 17.639%; width: 13.316%; }
-.pc-bar-archive  { left: 34.722%; width: 13.316%; }
-.pc-bar-personal { left: 51.806%; width: 13.316%; }
-.pc-bar-works    { left: 68.889%; width: 13.507%; }
+/* 바 기본 위치 (중앙 정렬 & 양쪽 여백 17.639% 대칭) */
+.pc-bar-profile  { left: 17.639%; width: 13.364%; }
+.pc-bar-archive  { left: 34.758%; width: 13.364%; }
+.pc-bar-personal { left: 51.878%; width: 13.364%; }
+.pc-bar-works    { left: 68.997%; width: 13.364%; }
 
 /* 호버 시 회전: 초기 홈 화면 상태에서만 작동 (창 닫힘 리셋 중에는 회전 비활성화) */
 .pc-screen:not(.expanded-profile):not(.expanded-archive):not(.expanded-personal):not(.expanded-works):not(.closing-reset) .pc-bar-profile:hover .pc-bar-panel,
@@ -1099,10 +1120,10 @@ a {
   transform: none !important; /* 확장 상태에서는 회전 비활성화 */
 }
 
-/* 1. PROFILE 바: 84.722%로 양옆 확장 */
+/* 1. PROFILE 바: 85.094%로 확장 */
 .pc-screen.expanded-profile .pc-bar-profile {
   left: 2.731%;
-  width: 84.722%;
+  width: 85.094%;
   z-index: 5;
   cursor: default;
 }
@@ -1194,17 +1215,17 @@ a {
   transform: none !important;
 }
 
-/* 1. 좌측 PROFILE 바: 2.454%로 축소 */
+/* 1. 좌측 PROFILE 바: 2.454%로 축소 (좌측 여백 2.731%) */
 .pc-screen.expanded-archive .pc-bar-profile {
   left: 2.731%;
   width: 2.454%;
   cursor: pointer;
 }
 
-/* 2. ARCHIVE 바: 82.239%로 확장 */
+/* 2. ARCHIVE 바: 85.094%로 확장 */
 .pc-screen.expanded-archive .pc-bar-archive {
-  left: 5.880%;
-  width: 82.239%;
+  left: 5.879%;
+  width: 85.094%;
   z-index: 5;
   cursor: default;
 }
@@ -1213,14 +1234,14 @@ a {
   opacity: 0;
 }
 
-/* 3. 우측 PERSONAL STATEMENT, WORKS 바: 2.454%로 축소 */
+/* 3. 우측 PERSONAL STATEMENT, WORKS 바: 2.454%로 축소 (간격 0.694% 균일 배치, 우측 여백 2.731% 대칭) */
 .pc-screen.expanded-archive .pc-bar-personal {
-  left: 88.819%;
+  left: 91.667%;
   width: 2.454%;
   cursor: pointer;
 }
 .pc-screen.expanded-archive .pc-bar-works {
-  left: 91.967%;
+  left: 94.815%;
   width: 2.454%;
   cursor: pointer;
 }
@@ -1350,22 +1371,22 @@ a {
   transform: none !important;
 }
 
-/* 1. 좌측 PROFILE, ARCHIVE 바: 2.454%로 축소 */
+/* 1. 좌측 PROFILE, ARCHIVE 바: 2.454%로 축소 (좌측 여백 2.731%) */
 .pc-screen.expanded-personal .pc-bar-profile {
   left: 2.731%;
   width: 2.454%;
   cursor: pointer;
 }
 .pc-screen.expanded-personal .pc-bar-archive {
-  left: 5.880%;
+  left: 5.879%;
   width: 2.454%;
   cursor: pointer;
 }
 
-/* 2. PERSONAL STATEMENT 바: 82.239%로 확장 */
+/* 2. PERSONAL STATEMENT 바: 85.094%로 확장 */
 .pc-screen.expanded-personal .pc-bar-personal {
-  left: 9.028%;
-  width: 82.239%;
+  left: 9.027%;
+  width: 85.094%;
   z-index: 5;
   cursor: default;
 }
@@ -1374,9 +1395,9 @@ a {
   opacity: 0;
 }
 
-/* 3. 우측 WORKS 바: 2.454%로 축소 */
+/* 3. 우측 WORKS 바: 2.454%로 축소 (우측 여백 2.731% 대칭) */
 .pc-screen.expanded-personal .pc-bar-works {
-  left: 91.967%;
+  left: 94.815%;
   width: 2.454%;
   cursor: pointer;
 }
@@ -1473,27 +1494,27 @@ a {
   transform: none !important;
 }
 
-/* 1. 좌측 PROFILE, ARCHIVE, PERSONAL STATEMENT 바: 2.454%로 축소 */
+/* 1. 좌측 PROFILE, ARCHIVE, PERSONAL STATEMENT 바: 2.454%로 축소 (좌측 여백 2.731%) */
 .pc-screen.expanded-works .pc-bar-profile {
   left: 2.731%;
   width: 2.454%;
   cursor: pointer;
 }
 .pc-screen.expanded-works .pc-bar-archive {
-  left: 5.880%;
+  left: 5.879%;
   width: 2.454%;
   cursor: pointer;
 }
 .pc-screen.expanded-works .pc-bar-personal {
-  left: 9.028%;
+  left: 9.027%;
   width: 2.454%;
   cursor: pointer;
 }
 
-/* 2. WORKS 바: 82.239%로 확장 */
+/* 2. WORKS 바: 85.094%로 확장 (우측 여백 2.731% 대칭) */
 .pc-screen.expanded-works .pc-bar-works {
-  left: 12.176%;
-  width: 82.239%;
+  left: 12.175%;
+  width: 85.094%;
   z-index: 5;
   cursor: default;
 }
@@ -1689,7 +1710,6 @@ a {
 
 .pc-profile-close-btn:hover {
   opacity: 0.6;
-  transform: scale(1.08);
 }
 
 /* ==========================================================================
@@ -1701,19 +1721,20 @@ a {
   z-index: 50;
 }
 
-.pc-works-bar-nav-profile,
-.pc-works-bar-nav-archive,
-.pc-works-bar-nav-personal {
-  position: absolute;
-  top: 25.488%;
-  height: 55.273%;
-  width: 2.454%;
-  cursor: pointer;
-  z-index: 20;
+/* 상세 화면 이미지의 투명 영역(좌측 축소 바, 하단 정보)으로 실제 PC 바와 홈 배경이
+   그대로 비쳐 보이도록, 상세 화면 자체는 클릭을 통과시키고 버튼/링크만 클릭 가능 */
+.pc-works-detail-view {
+  pointer-events: none;
 }
-.pc-works-bar-nav-profile { left: 2.731%; }
-.pc-works-bar-nav-archive { left: 5.880%; }
-.pc-works-bar-nav-personal { left: 9.028%; }
+.pc-works-detail-bg {
+  pointer-events: none;
+}
+.pc-works-detail-view .pc-works-detail-btn-all,
+.pc-works-detail-view .pc-works-link-btn,
+.pc-works-detail-view .pc-click-link-btn,
+.pc-works-detail-view .pc-works-detail-close-btn {
+  pointer-events: auto;
+}
 
 .pc-works-grid-view.hidden,
 .pc-works-detail-view.hidden {
@@ -1730,12 +1751,11 @@ a {
 }
 
 /* 전체보기 버튼 (pc_전체보기_botton.png)
-   pc_works_sample.png 기준: 회색 직사각형 우하단 마진과 비율 일치
-   left 93.490%, top 72.290%, width 1.788%, height 3.491% */
+   회색 직사각형 우하단 마진과 비율 일치 */
 .pc-works-detail-btn-all {
   position: absolute;
-  left: 93.490%;
-  top: 72.290%;
+  left: 94.047%;
+  top: 75.436%;
   width: 1.788%;
   height: 3.491%;
   padding: 0;
@@ -1792,26 +1812,26 @@ a {
 
 /* 게임 접속 링크 (Works 1) */
 #pc-link-game {
-  left: 13.906%;
-  top: 80.615%;
-  width: 8.698%;
-  height: 2.246%;
+  left: 13.768%;
+  top: 83.765%;
+  width: 8.774%;
+  height: 2.247%;
 }
 
 /* 확장 프로그램 다운로드 링크 (Works 2) */
 #pc-link-ext {
-  left: 13.906%;
-  top: 80.85%;
-  width: 13.819%;
-  height: 1.831%;
+  left: 13.768%;
+  top: 84.000%;
+  width: 13.940%;
+  height: 1.832%;
 }
 
 /* 퀴즈 게임 접속 링크 (Works 2) */
 #pc-link-quiz {
-  left: 29.5%;
-  top: 80.85%;
-  width: 9.497%;
-  height: 1.831%;
+  left: 29.499%;
+  top: 84.000%;
+  width: 9.580%;
+  height: 1.832%;
 }
 
 /* WORKS 상세 닫기 버튼 */
@@ -1839,9 +1859,32 @@ a {
   display: block;
 }
 
+/* 링크 영역 클릭/포커스 시 점선 테두리 제거 (회색빛 hover 효과만 유지) */
+.pc-click-link-btn,
+.m-landscape-click-link,
+.m-mockup-click-link {
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.pc-click-link-btn:focus,
+.pc-click-link-btn:focus-visible,
+.pc-click-link-btn:active,
+.m-landscape-click-link:focus,
+.m-landscape-click-link:focus-visible,
+.m-landscape-click-link:active,
+.m-mockup-click-link:focus,
+.m-mockup-click-link:focus-visible,
+.m-mockup-click-link:active {
+  outline: none;
+}
+
+/* 썸네일 내부 링크: 밑줄 링크 텍스트가 들어간 라운드 사각형 영역에만 적용 */
+#pc-mockup-link-game { border-radius: 8.4% / 24.4%; }
+#pc-mockup-link-ext  { border-radius: 4.9% / 24.4%; }
+#pc-mockup-link-quiz { border-radius: 6.6% / 24.4%; }
+
 .pc-click-link-btn:hover {
   background: rgba(255, 255, 255, 0.2);
-  outline: 2px dashed rgba(255, 255, 255, 0.6);
 }
 
 /* PC WORKS 가로 전체보기 뷰어 내부 첫화면 Click 링크 오버레이 */
@@ -1908,7 +1951,7 @@ a {
 
 .pc-landscape-close-btn:hover {
   opacity: 0.6;
-  transform: translateY(-50%) scale(1.08);
+  transform: translateY(-50%);
 }
 
 .pc-landscape-close-btn img {

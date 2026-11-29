@@ -4,12 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>JIEUN LEE PORTFOLIO</title>
+  <!-- 기기에서 전체화면으로 보기 (홈 화면에 추가 시 주소창 없이 전체화면 실행) -->
+  <meta name="theme-color" content="#36a7f2">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="JIEUN LEE">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
   <!-- Google Fonts for modern typography & Pretendard -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -695,19 +704,16 @@
 
                   <!-- PC WORKS 상세 화면 (pc_works_sample.png 기준) -->
                   <div class="pc-works-detail-view hidden" id="pc-works-detail-view">
-                    <img src="assets/pc_works_detail_1.png" alt="WORKS 상세" class="pc-works-detail-bg" id="pc-works-detail-bg">
+                    <img src="assets/pc_works_detail_1.png?v=3" alt="WORKS 상세" class="pc-works-detail-bg" id="pc-works-detail-bg">
                     
                     <!-- 목업 썸네일 내부 Click 링크 영역 (지화책방 / 지구저구) -->
                     <div class="pc-works-mockup-links-wrap" id="pc-works-mockup-links-wrap">
-                      <a href="https://naver20011203-lgtm.github.io/jihwabooks-new/?_t=1795760434596" target="_blank" rel="noopener noreferrer" class="pc-click-link-btn" id="pc-mockup-link-game" aria-label="게임 접속 링크" style="left: 15.885%; top: 58.154%; width: 4.115%; height: 6.201%;"></a>
-                      <a href="https://chromewebstore.google.com/detail/%EC%B6%A9%EB%8F%99%EA%B5%AC%EB%A7%A4-%EB%B0%A9%EC%A7%80%ED%84%B1/ecdidmcioncgambjjngjbpchfkpngfgj" target="_blank" rel="noopener noreferrer" class="pc-click-link-btn" id="pc-mockup-link-ext" aria-label="확장 프로그램 다운로드 링크" style="left: 15.868%; top: 56.641%; width: 7.153%; height: 3.955%;"></a>
-                      <a href="https://jigujeogu.github.io/jeogu_quiz/" target="_blank" rel="noopener noreferrer" class="pc-click-link-btn" id="pc-mockup-link-quiz" aria-label="퀴즈 게임 접속 링크" style="left: 15.868%; top: 60.596%; width: 7.153%; height: 4.004%;"></a>
+                      <a href="https://naver20011203-lgtm.github.io/jihwabooks-new/?_t=1795760434596" target="_blank" rel="noopener noreferrer" class="pc-click-link-btn" id="pc-mockup-link-game" aria-label="게임 접속 링크" style="left: 15.765%; top: 65.496%; width: 4.150%; height: 2.003%;"></a>
+                      <a href="https://chromewebstore.google.com/detail/%EC%B6%A9%EB%8F%99%EA%B5%AC%EB%A7%A4-%EB%B0%A9%EC%A7%80%ED%84%B1/ecdidmcioncgambjjngjbpchfkpngfgj" target="_blank" rel="noopener noreferrer" class="pc-click-link-btn" id="pc-mockup-link-ext" aria-label="확장 프로그램 다운로드 링크" style="left: 15.748%; top: 62.931%; width: 7.198%; height: 2.003%;"></a>
+                      <a href="https://jigujeogu.github.io/jeogu_quiz/" target="_blank" rel="noopener noreferrer" class="pc-click-link-btn" id="pc-mockup-link-quiz" aria-label="퀴즈 게임 접속 링크" style="left: 15.748%; top: 65.740%; width: 5.324%; height: 2.003%;"></a>
                     </div>
 
-                    <!-- 좌측 축소 바 바로가기 터치 영역 -->
-                    <div class="pc-works-bar-nav-profile" data-target="profile" role="button" aria-label="PROFILE로 이동"></div>
-                    <div class="pc-works-bar-nav-archive" data-target="archive" role="button" aria-label="ARCHIVE로 이동"></div>
-                    <div class="pc-works-bar-nav-personal" data-target="personal" role="button" aria-label="PERSONAL STATEMENT로 이동"></div>
+                    <!-- 좌측 축소 바 / 하단 정보는 실제 PC 바와 홈 배경이 그대로 비쳐 보이도록 처리 (다른 화면과 동일한 스타일·위치) -->
 
                     <!-- 전체보기 버튼 (pc_전체보기_botton.png) -->
                     <button type="button" class="pc-works-detail-btn-all" id="pc-works-detail-btn-all" aria-label="전체보기">
@@ -771,6 +777,6 @@
     </div>
   </main>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>

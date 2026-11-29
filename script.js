@@ -1,6 +1,6 @@
 /**
  * JIEUN LEE PORTFOLIO - MAIN SCRIPT
- * 버전 선택, 접속 기기/선택 버전에 따른 화면 크기 조율(레터박스), 모바일 화면 인터랙션
+ * 접속 기기 화면 크기에 따른 모바일/PC 버전 자동 진입, 전체보기, 화면 크기 조율(레터박스), 모바일 화면 인터랙션
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -28,13 +28,39 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileScroll = document.getElementById('mobile-site-scroll');
 
   let currentMode = null;
+  let autoMode = false;   // 기기 화면 크기에 따라 버전을 자동 선택 중인지
+  let fullView = false;   // 상단 컨트롤 바 없이 기기 화면 전체로 보기 (기본값: true, 아래에서 설정)
 
   // ==========================================================================
   // 접속 기기 판별
   // ==========================================================================
   function isMobileDevice() {
     const uaMobile = /Android|iPhone|iPod|Mobile|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-    return uaMobile || window.innerWidth <= MOBILE_BREAKPOINT;
+    return uaMobile || isTouchTablet() || window.innerWidth <= MOBILE_BREAKPOINT;
+  }
+
+  // 태블릿 판별 (iPadOS 는 데스크톱 UA 를 쓰므로 터치 포인트로 함께 판별)
+  function isTouchTablet() {
+    const ua = navigator.userAgent;
+    if (/iPad|Tablet|Android(?!.*Mobile)/i.test(ua)) return true;
+    return /Macintosh/i.test(ua) && navigator.maxTouchPoints > 1;
+  }
+
+  // 스마트폰 판별
+  function isPhone() {
+    return /iPhone|iPod|Android.*Mobile|Windows Phone|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+  }
+
+  /**
+   * 접속 기기 화면 크기에 맞춰 보기 버전 자동 선택
+   * - 스마트폰 (또는 화면의 짧은 변이 600px 미만) : 모바일 버전
+   * - 태블릿 / PC : 가로로 넓은 화면이면 PC 버전, 세로로 긴 화면이면 모바일 버전
+   */
+  function detectMode() {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    if (isPhone() || Math.min(w, h) < 600) return 'mobile';
+    return w >= h ? 'pc' : 'mobile';
   }
 
   // ==========================================================================
@@ -49,7 +75,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const stageW = stage.clientWidth;
     const stageH = stage.clientHeight;
     const mobileDevice = isMobileDevice();
-    const isNative = (currentMode === 'mobile' && mobileDevice);
+    // 전체보기(기본) 상태에서는 모바일 버전이 기기 화면 전체를 채움
+    const isNative = (currentMode === 'mobile' && (mobileDevice || fullView));
 
     let w, h, scale;
 
@@ -63,7 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
       h = d.h;
       scale = Math.min(stageW / d.w, stageH / d.h);
       // 모바일 화면은 원래 크기보다 크게 확대하지 않음
-      if (currentMode === 'mobile') scale = Math.min(scale, 1);
+      if (currentMode === 'mobile' && !fullView) scale = Math.min(scale, 1);
     }
 
     canvas.style.width = `${w}px`;
@@ -81,18 +108,32 @@ document.addEventListener('DOMContentLoaded', () => {
   function setMode(mode) {
     currentMode = mode;
     canvas.dataset.mode = mode;
+    document.documentElement.dataset.mode = mode;
     modeButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.mode === mode));
     if (mobileScroll) mobileScroll.scrollTop = 0;
     layout();
   }
 
-  window.addEventListener('resize', layout);
-  window.addEventListener('orientationchange', () => setTimeout(layout, 150));
+  // 화면 크기 변경/회전 시: 자동 선택 상태라면 버전을 다시 판별하고 배율 재계산
+  function onViewportChange() {
+    if (autoMode && !appView.classList.contains('hidden')) {
+      const m = detectMode();
+      if (m !== currentMode) {
+        if (typeof collapseAllPcPanels === 'function') collapseAllPcPanels();
+        setMode(m);
+        return;
+      }
+    }
+    layout();
+  }
+  window.addEventListener('resize', onViewportChange);
+  window.addEventListener('orientationchange', () => setTimeout(onViewportChange, 150));
 
   // ==========================================================================
   // 화면 전환 (스플래시 화면 <-> 포트폴리오)
   // ==========================================================================
   function enterPortfolioView(mode) {
+    autoMode = false;
     splashScreen.classList.add('fade-out');
 
     setTimeout(() => {
@@ -119,20 +160,70 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (ctrlBackSplash) ctrlBackSplash.addEventListener('click', returnToSplash);
 
-  // URL 파라미터로 직접 진입 지원 (?mode=pc 또는 ?mode=mobile)
+  // ==========================================================================
+  // 첫 진입: 기기 화면 크기에 맞춰 모바일/PC 버전으로 자동 진입 + 전체보기 기본
+  // - ?mode=pc | ?mode=mobile : 해당 버전으로 고정 진입
+  // - ?select=1              : 기존 버전 선택(스플래시) 화면부터 시작
+  // - ?controls=1            : 상단 버전 전환 바 표시 (미리보기/점검용)
+  // ==========================================================================
   const urlParams = new URLSearchParams(window.location.search);
   const initialMode = urlParams.get('mode');
+  const showSelect = urlParams.get('select') === '1';
+  const showControls = urlParams.get('controls') === '1' || showSelect;
+
+  if (!showControls) {
+    fullView = true;
+    document.documentElement.classList.add('full-view');
+  }
+
   if (initialMode === 'pc' || initialMode === 'mobile') {
+    autoMode = false;
     splashScreen.style.display = 'none';
     appView.classList.remove('hidden');
     setMode(initialMode);
+  } else if (!showSelect) {
+    autoMode = true;
+    splashScreen.style.display = 'none';
+    appView.classList.remove('hidden');
+    setMode(detectMode());
   }
 
   modeButtons.forEach(btn => {
-    btn.addEventListener('click', () => setMode(btn.dataset.mode));
+    btn.addEventListener('click', () => { autoMode = false; setMode(btn.dataset.mode); });
   });
 
-  if (pcSwitchMobile) pcSwitchMobile.addEventListener('click', () => setMode('mobile'));
+  if (pcSwitchMobile) pcSwitchMobile.addEventListener('click', () => { autoMode = false; setMode('mobile'); });
+
+  // ==========================================================================
+  // 전체화면 보기: 모바일/태블릿(터치 기기)에서는 첫 터치 시 브라우저 주소창 등을
+  // 숨긴 전체화면으로 전환 (홈 화면에 추가해 실행한 경우는 이미 전체화면)
+  // ==========================================================================
+  const isStandalone = window.matchMedia('(display-mode: fullscreen)').matches ||
+    window.matchMedia('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true;
+
+  function requestDeviceFullscreen() {
+    const el = document.documentElement;
+    if (document.fullscreenElement || document.webkitFullscreenElement) return;
+    try {
+      if (el.requestFullscreen) {
+        el.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
+      } else if (el.webkitRequestFullscreen) {
+        el.webkitRequestFullscreen();
+      }
+    } catch (err) { /* 지원하지 않는 브라우저는 무시 */ }
+  }
+
+  if (fullView && !isStandalone && (isPhone() || isTouchTablet() || navigator.maxTouchPoints > 0)) {
+    const onFirstTouch = (e) => {
+      if (e.pointerType && e.pointerType !== 'touch' && e.pointerType !== 'pen') return;
+      window.removeEventListener('pointerup', onFirstTouch, true);
+      requestDeviceFullscreen();
+    };
+    window.addEventListener('pointerup', onFirstTouch, true);
+  }
+  document.addEventListener('fullscreenchange', () => setTimeout(layout, 50));
+  document.addEventListener('webkitfullscreenchange', () => setTimeout(layout, 50));
 
   let photoAnimationId = null;
 
@@ -1432,7 +1523,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function openPcWorksDetail(idx) {
     activePcWorksId = String(idx);
     if (pcWorksDetailBg) {
-      pcWorksDetailBg.src = `assets/pc_works_detail_${idx}.png`;
+      pcWorksDetailBg.src = `assets/pc_works_detail_${idx}.png?v=3`;
       pcWorksDetailBg.alt = `WORKS ${idx} 상세`;
     }
 
