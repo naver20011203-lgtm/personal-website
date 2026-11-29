@@ -1203,16 +1203,38 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 이전 / 다음 버튼
   document.querySelectorAll('.m-nav-btn').forEach(btn => {
-    btn.addEventListener('click', () => showPage(btn.dataset.go));
+    let lastHandled = 0;
+    const handleNav = (e) => {
+      const now = Date.now();
+      if (now - lastHandled < 300) return;
+      lastHandled = now;
+      if (e) e.stopPropagation();
+      if (btn.dataset.go) showPage(btn.dataset.go);
+    };
+    btn.addEventListener('click', handleNav);
+    btn.addEventListener('touchend', (e) => {
+      e.preventDefault();
+      handleNav(e);
+    }, { passive: false });
   });
 
   // 상단 홈 / 뒤로가기 버튼
   document.querySelectorAll('.m-top-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
+    let lastHandled = 0;
+    const handleAction = (e) => {
+      const now = Date.now();
+      if (now - lastHandled < 350) return;
+      lastHandled = now;
+      if (e) e.stopPropagation();
       if (btn.dataset.action === 'home') showPage(HOME_PAGE);
       else if (btn.dataset.back) showPage(btn.dataset.back); // 지정된 화면으로 복귀
       else goBack();
-    });
+    };
+    btn.addEventListener('click', handleAction);
+    btn.addEventListener('touchend', (e) => {
+      e.preventDefault();
+      handleAction(e);
+    }, { passive: false });
   });
 
   // ==========================================================================

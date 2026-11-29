@@ -292,8 +292,8 @@ body[data-mode="mobile"] {
 }
 
 [data-mode="mobile"] .stage {
-  padding-top: max(calc(env(safe-area-inset-top, 0px) + 20px), 24px);
-  padding-bottom: max(calc(env(safe-area-inset-bottom, 0px) + 20px), 24px);
+  padding-top: max(calc(env(safe-area-inset-top, 0px) + 24px), 54px);
+  padding-bottom: max(calc(env(safe-area-inset-bottom, 0px) + 24px), 34px);
   padding-left: max(calc(env(safe-area-inset-left, 0px) + 12px), 16px);
   padding-right: max(calc(env(safe-area-inset-right, 0px) + 12px), 16px);
   box-sizing: border-box;
@@ -520,21 +520,27 @@ html.touch-bars #m-page-1.bars-dragging .m-bar-panel {
 .m-nav-btn.pos-left  { left: 22.264%; } /* x 358 / 1608 */
 .m-nav-btn.pos-right { left: 75.560%; } /* x 1215 / 1608 */
 
-/* 상단 홈 / 뒤로가기 버튼 */
+/* 상단 홈 / 뒤로가기 버튼
+   - top: 5.5% (y 192 / 3496) : 상단 상태표시줄(시계·배터리 등)과 완전히 분리되어
+     "JIEUN LEE" 타이틀 바로 위 여백에 넉넉하게 배치 */
 .m-top-btn {
   position: absolute;
-  z-index: 10;
+  z-index: 100;
   display: block;
-  top: 3.604%;      /* y 126 / 3496 */
+  top: 5.5%;          /* y 192 / 3496 */
   padding: 0;
+  border: none;
+  background: transparent;
   cursor: pointer;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .m-top-btn::before {
   content: '';
   position: absolute;
-  inset: -10px;     /* 보이지 않는 터치 영역 확장 */
+  inset: -18px;       /* 보이지 않는 터치 영역을 넉넉하게 확장하여 즉각 터치 */
 }
 
 .m-top-btn img {
@@ -543,12 +549,18 @@ html.touch-bars #m-page-1.bars-dragging .m-bar-panel {
   height: 100%;
   user-select: none;
   -webkit-user-drag: none;
+  pointer-events: none;
 }
 
-/* 호버 시 투명도 50% */
+/* 터치 / 호버 피드백 */
 .m-top-btn:hover,
 .m-top-btn:focus-visible {
-  opacity: 0.5;
+  opacity: 0.6;
+}
+
+.m-top-btn:active {
+  opacity: 0.4;
+  transform: scale(0.94);
 }
 
 .m-top-btn.btn-home {
