@@ -72,6 +72,19 @@ document.addEventListener('DOMContentLoaded', () => {
   function layout() {
     if (!currentMode || appView.classList.contains('hidden')) return;
 
+    // 전체보기 + 모바일 버전: 내부 스크롤 상자 대신 페이지(문서) 자체가 스크롤되도록 전환
+    // → 모바일 브라우저(iOS Safari 등)가 스크롤 시 하단 주소창/툴바를 자동으로 숨김
+    const docScroll = fullView && currentMode === 'mobile';
+    document.documentElement.classList.toggle('doc-scroll', docScroll);
+    if (docScroll) {
+      canvas.style.width = '';
+      canvas.style.height = '';
+      canvas.style.transform = 'none';
+      canvasBox.style.width = '';
+      canvasBox.style.height = '';
+      return;
+    }
+
     const stageW = stage.clientWidth;
     const stageH = stage.clientHeight;
     const mobileDevice = isMobileDevice();
@@ -101,6 +114,12 @@ document.addEventListener('DOMContentLoaded', () => {
     canvasBox.style.height = `${Math.round(h * scale)}px`;
   }
 
+  // 모바일 화면 스크롤 맨 위로 (내부 스크롤 상자 / 문서 스크롤 모두)
+  function resetMobileScroll() {
+    if (mobileScroll) mobileScroll.scrollTop = 0;
+    window.scrollTo(0, 0);
+  }
+
   /**
    * 보기 버전 설정
    * @param {'mobile'|'pc'} mode
@@ -110,7 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
     canvas.dataset.mode = mode;
     document.documentElement.dataset.mode = mode;
     modeButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.mode === mode));
-    if (mobileScroll) mobileScroll.scrollTop = 0;
+    resetMobileScroll();
     layout();
   }
 
@@ -824,7 +843,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (id === 'works-7') id = 'works-6';
     if (!document.getElementById(id)) id = HOME_PAGE;
     mPages.forEach(p => p.classList.toggle('active', p.id === id));
-    if (mobileScroll) mobileScroll.scrollTop = 0;
+    resetMobileScroll();
     if (push) {
       const depth = ((history.state && history.state.depth) || 0) + 1;
       history.pushState({ page: id, depth }, '', `#${id}`);

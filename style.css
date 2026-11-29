@@ -299,6 +299,71 @@ a {
   display: none;
 }
 
+/* --------------------------------------------------------------------------
+   전체보기 + 모바일 버전: 문서(페이지) 스크롤 모드
+   내부 스크롤 상자를 풀고 페이지 자체가 스크롤되게 하여, 모바일 브라우저가
+   스크롤 시 하단 주소창·툴바를 자동으로 접어 화면 전체로 볼 수 있게 함
+   -------------------------------------------------------------------------- */
+html.doc-scroll {
+  height: auto;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: auto;
+  background-color: var(--brand-blue);
+}
+
+html.doc-scroll body {
+  height: auto;
+  min-height: 100%;
+  overflow: visible;
+  overscroll-behavior-y: auto;
+  background-color: var(--brand-blue);
+}
+
+html.doc-scroll .app-view {
+  display: block;
+  height: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  background-color: var(--brand-blue);
+}
+
+html.doc-scroll .stage {
+  display: block;
+  overflow: visible;
+  background: var(--brand-blue);
+}
+
+html.doc-scroll .canvas-box {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+html.doc-scroll .canvas {
+  position: relative;
+  width: 100%;
+  height: auto;
+  transform: none;
+  background: var(--brand-blue);
+}
+
+html.doc-scroll .screen.mobile-screen {
+  position: relative;
+  inset: auto;
+  overflow: visible;
+}
+
+html.doc-scroll .mobile-site-scroll {
+  flex: none;
+  overflow: visible;
+  min-height: 100vh;
+  min-height: 100lvh; /* 짧은 화면도 세로 중앙 정렬 유지 */
+}
+
 /* 각 모바일 화면(페이지): 이미지를 화면 너비에 맞춤, 한 번에 하나만 표시 */
 .m-page {
   display: none;
