@@ -302,14 +302,20 @@ body[data-mode="mobile"] {
 
 [data-mode="mobile"] .canvas-box {
   background-color: var(--brand-blue);
+  overflow: visible; /* 바가 회전/확장될 때 캔버스 경계에서 잘리지 않고 파란 여백(확장된 부분)까지 자연스럽게 표시 */
 }
 
 .canvas[data-mode="mobile"] {
   background: var(--brand-blue);
+  overflow: visible;
 }
 
 .mobile-screen {
   background: var(--brand-blue);
+}
+
+[data-mode="mobile"] .mobile-screen {
+  overflow: visible;
 }
 
 .mobile-site-scroll {
@@ -320,6 +326,15 @@ body[data-mode="mobile"] {
   overflow: hidden;
   scrollbar-width: none;
   background: var(--brand-blue);
+}
+
+[data-mode="mobile"] .mobile-site-scroll {
+  overflow: visible;
+}
+
+#m-page-1,
+#m-page-1 .m-page-inner {
+  overflow: visible;
 }
 
 .mobile-site-scroll::-webkit-scrollbar {
@@ -354,29 +369,36 @@ body[data-mode="mobile"] {
 
 /* 바 (원본 1608 x 3496 기준 픽셀 위치를 비율로 환산)
    - .m-bar       : 제자리에 고정된 투명 영역 (호버 판정)
-   - .m-bar-panel : 실제로 보이고 회전하는 바
+   - .m-bar-panel : 실제로 보이고 회전하는 바 (최상단 레이어 배치)
    - .m-more      : 바 아래에 깔린 더보기 버튼 (바가 회전하면 드러남) */
 .m-bar {
   position: absolute;
-  z-index: 1;
+  z-index: 10;      /* 레이어 최상단에 배치 */
   width: 26.368%;   /* 424px */
   height: 35.784%;  /* 1251px */
   cursor: pointer;
 }
 
 .m-bar:hover,
-.m-bar:focus-within {
-  z-index: 2;
+.m-bar:focus-within,
+.m-bar:active {
+  z-index: 20;
 }
 
 .m-bar-panel {
   position: absolute;
   inset: 0;
-  z-index: 2;       /* 더보기 버튼 위에 덮임 */
+  z-index: 10;      /* 더보기 버튼 및 배경 그래픽 최상단에 덮임 */
   display: block;
   background: var(--brand-gray-bg);
   transform-origin: 50% 0;  /* 바의 상단 중앙 고정점 */
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.m-bar:hover .m-bar-panel,
+.m-bar:focus-within .m-bar-panel,
+.m-bar:active .m-bar-panel {
+  z-index: 20;
 }
 
 /* 소수점 렌더링 시 바 아래 배경 이미지가 1px 비치지 않도록 덮개 */
