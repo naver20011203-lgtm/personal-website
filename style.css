@@ -2230,6 +2230,7 @@ html.touch-bars #m-page-1.bars-dragging .m-bar-panel {
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.25s cubic-bezier(0.2, 0, 0, 1);
+  overflow: hidden;
 }
 
 .photo-preview-overlay.active {
@@ -2260,18 +2261,34 @@ html.touch-bars #m-page-1.bars-dragging .m-bar-panel {
   transform: scale(1);
 }
 
-/* PC 버전 확대 크기: 회색 박스 내에서 시원하게 확대 */
+/* PC 버전 확대 크기: 회색 직사각형 창(높이 566px)을 벗어나지 않고 상하좌우 여유공간을 유지하도록 크기 조절 */
 .pc-archive-scatter .photo-preview-card {
-  max-width: min(680px, 76%);
-  max-height: 82%;
-  padding: 12px 12px 28px 12px;
+  max-width: min(520px, 60%);
+  max-height: 400px;
+  padding: 10px 10px 24px 10px;
+}
+
+.pc-archive-scatter .photo-preview-card img {
+  max-width: min(500px, 100%);
+  max-height: 366px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
 }
 
 /* 모바일 버전 확대 크기: 회색 카드 내에서 여유있게 확대 */
 .m-archive-scatter .photo-preview-card {
   max-width: 86%;
-  max-height: 80%;
+  max-height: 75%;
   padding: 8px 8px 20px 8px;
+}
+
+.m-archive-scatter .photo-preview-card img {
+  max-width: 100%;
+  max-height: 450px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
 }
 
 .photo-preview-card img {
