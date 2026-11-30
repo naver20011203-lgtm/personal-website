@@ -277,13 +277,6 @@ document.addEventListener('DOMContentLoaded', () => {
       this.previewImg = document.createElement('img');
       this.previewCard.appendChild(this.previewImg);
 
-      const closeBtn = document.createElement('button');
-      closeBtn.type = 'button';
-      closeBtn.className = 'photo-preview-close-btn';
-      closeBtn.setAttribute('aria-label', '사진 닫기');
-      closeBtn.textContent = '✕';
-      this.previewCard.appendChild(closeBtn);
-
       this.previewOverlay.appendChild(this.previewCard);
       frag.appendChild(this.previewOverlay);
 
@@ -291,11 +284,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // 확대 상태에서 사진 또는 배경 어디든 다시 클릭하면 닫힘
       this.previewOverlay.addEventListener('click', (e) => {
-        e.stopPropagation();
-        this.closePreview();
-      });
-
-      closeBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         this.closePreview();
       });
