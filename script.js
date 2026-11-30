@@ -266,7 +266,39 @@ document.addEventListener('DOMContentLoaded', () => {
         card.appendChild(img);
         frag.appendChild(card);
       }
+
+      // 사진 확대 미리보기 오버레이 (회색 박스 내 중앙에 크게 표시)
+      this.previewOverlay = document.createElement('div');
+      this.previewOverlay.className = 'photo-preview-overlay hidden';
+
+      this.previewCard = document.createElement('div');
+      this.previewCard.className = 'photo-preview-card';
+
+      this.previewImg = document.createElement('img');
+      this.previewCard.appendChild(this.previewImg);
+
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'photo-preview-close-btn';
+      closeBtn.setAttribute('aria-label', '사진 닫기');
+      closeBtn.textContent = '✕';
+      this.previewCard.appendChild(closeBtn);
+
+      this.previewOverlay.appendChild(this.previewCard);
+      frag.appendChild(this.previewOverlay);
+
       this.container.appendChild(frag);
+
+      // 확대 상태에서 사진 또는 배경 어디든 다시 클릭하면 닫힘
+      this.previewOverlay.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.closePreview();
+      });
+
+      closeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.closePreview();
+      });
 
       requestAnimationFrame(() => {
         this.setupCards();
@@ -376,22 +408,59 @@ document.addEventListener('DOMContentLoaded', () => {
       };
     }
 
+    openPreview(src, alt) {
+      if (!this.previewOverlay) return;
+      this.previewImg.src = src;
+      this.previewImg.alt = alt || '';
+      this.container.classList.add('has-preview');
+      this.previewOverlay.classList.remove('hidden');
+      void this.previewOverlay.offsetWidth;
+      this.previewOverlay.classList.add('active');
+    }
+
+    closePreview() {
+      if (!this.previewOverlay || !this.previewOverlay.classList.contains('active')) return;
+      this.previewOverlay.classList.remove('active');
+      this.container.classList.remove('has-preview');
+      setTimeout(() => {
+        if (this.previewOverlay && !this.previewOverlay.classList.contains('active')) {
+          this.previewOverlay.classList.add('hidden');
+        }
+      }, 260);
+    }
+
     bindEvents() {
+      let pointerDownPos = null;
+      let pointerDownTime = 0;
+      let hasDragged = false;
+      let clickedCard = null;
+
       const onPointerDown = (e) => {
         if (e.pointerType === 'mouse' && e.button !== 0) return;
+
+        // 미리보기가 열려 있는 상태에서 클릭 시 닫기
+        if (this.previewOverlay && this.previewOverlay.classList.contains('active')) {
+          this.closePreview();
+          return;
+        }
+
         this.isPointerDown = true;
         const pos = this.getLocalCoords(e);
         this.lastPointerPos = pos;
         this.pointerVelocity = { x: 0, y: 0 };
+        pointerDownPos = { x: e.clientX, y: e.clientY };
+        pointerDownTime = Date.now();
+        hasDragged = false;
+        clickedCard = null;
 
         const targetCardEl = e.target.closest('.photo-card');
         if (targetCardEl) {
           const card = this.cards.find(c => c.el === targetCardEl);
           if (card) {
+            clickedCard = card;
             this.draggedCard = card;
             card.zIndex = ++this.topZIndex;
             card.el.style.zIndex = card.zIndex;
-            card.el.classList.add('is-dragging');
             this.dragOffset = {
               x: pos.x - card.x,
               y: pos.y - card.y
@@ -403,6 +472,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
       this.boundPointerMove = (e) => {
         if (!this.isPointerDown) return;
+        if (!pointerDownPos) return;
+
+        const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+        if (!hasDragged && dist > 6) {
+          hasDragged = true;
+          if (this.draggedCard) {
+            this.draggedCard.el.classList.add('is-dragging');
+          }
+        }
+
+        if (!hasDragged) return;
+
         const pos = this.getLocalCoords(e);
 
         if (this.lastPointerPos) {
@@ -466,12 +547,28 @@ document.addEventListener('DOMContentLoaded', () => {
       this.boundPointerUp = () => {
         if (!this.isPointerDown) return;
         this.isPointerDown = false;
+
+        const wasClick = !hasDragged && (Date.now() - pointerDownTime < 450);
+
         if (this.draggedCard) {
           this.draggedCard.el.classList.remove('is-dragging');
-          this.draggedCard.vx = this.pointerVelocity.x * 0.75;
-          this.draggedCard.vy = this.pointerVelocity.y * 0.75;
+          if (hasDragged) {
+            this.draggedCard.vx = this.pointerVelocity.x * 0.75;
+            this.draggedCard.vy = this.pointerVelocity.y * 0.75;
+          }
           this.draggedCard = null;
         }
+
+        // 사진 클릭 시 회색 박스 내 확대 보기 실행
+        if (wasClick && clickedCard) {
+          const img = clickedCard.el.querySelector('img');
+          if (img) {
+            this.openPreview(img.src, img.alt);
+          }
+        }
+
+        pointerDownPos = null;
+        clickedCard = null;
         this.startPhysicsLoop();
       };
 
@@ -479,6 +576,12 @@ document.addEventListener('DOMContentLoaded', () => {
       window.addEventListener('pointermove', this.boundPointerMove);
       window.addEventListener('pointerup', this.boundPointerUp);
       window.addEventListener('pointercancel', this.boundPointerUp);
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          this.closePreview();
+        }
+      });
     }
 
     startPhysicsLoop() {
@@ -544,6 +647,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     reset() {
+      this.closePreview();
       this.setupCards();
     }
   }
@@ -818,6 +922,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const HOME_PAGE = 'm-page-1';
 
   function showPage(id, push = true) {
+    [mAtPile, mOpenSkyPile, mPublishingPile, mKoreanPile, mSigongsaPile, mSocialPile, mTaiwanPile, mIcyPile, mGradPile].forEach(p => p && p.closePreview());
     if (id === 'works-7') id = 'works-6';
     if (!document.getElementById(id)) id = HOME_PAGE;
     mPages.forEach(p => p.classList.toggle('active', p.id === id));
@@ -1421,6 +1526,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function closeArchiveDetail() {
+    [pcAtPile, pcOpenSkyPile, pcPublishingPile, pcKoreanPile, pcSigongsaPile, pcSocialPile, pcTaiwanPile, pcIcyPile, pcGradPile].forEach(p => p && p.closePreview());
     const gridView = document.querySelector('.pc-archive-grid-view');
     const detailView = document.querySelector('.pc-archive-detail-view');
     if (gridView && detailView) {
